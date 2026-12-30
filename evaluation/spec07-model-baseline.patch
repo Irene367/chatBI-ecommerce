@@ -1,0 +1,478 @@
+--- a/chatbi/model_intent.py
++++ b/chatbi/model_intent.py
+@@ -1,13 +1,17 @@
+ """Structured intent extraction through a configured chat-completions endpoint."""
+ 
+ from contextlib import closing
++from copy import deepcopy
+ from dataclasses import dataclass, field
++from email.utils import parsedate_to_datetime
+ from hashlib import sha256
+ import json
+ import math
+ import os
+ import re
+-from urllib.error import URLError
++from ssl import SSLError
++from time import perf_counter, sleep, time
++from urllib.error import HTTPError, URLError
+ from urllib.parse import urlsplit
+ from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
+ import unicodedata
+@@ -16,20 +20,15 @@
+ 
+ from .business_dictionary import COUNTRY_ALIASES, CURRENCY, DICTIONARY_VERSION, METRICS
+ from .followup import explicit_baseline, is_comparison, matches_previous
++from .intent_structure import (
++    CONTRACT_VERSION, INTENT_SCHEMA, MAX_RESPONSE_BYTES, IntentError, ModelOutput,
++    decode_json, normalize_structure, wire_candidate,
++)
+ from .intents import MONTH_MENTION
+ from .monthly import FIRST_COMPARISON, LAST_COMPARISON, month_start, shift_month
+ from .queryspec import TASKS
+ 
+ 
+-SCOPE_FIELDS = ("month", "country", "sku")
+-ISSUE_FIELDS = {
+-    "ambiguous_metric": ("task",), "ambiguous_entity": ("country", "sku"),
+-    "missing_product": ("sku",), "unclear_period": ("month",),
+-}
+-CAPABILITIES = {
+-    "refund_settlement", "return_original_order", "category", "channel", "sales_order_count",
+-    "trend", "country_ranking", "percentage", "year_over_year", "other",
+-}
+ SCHEMA_FIELDS = {
+     "fact_sales": ("invoice_date", "country", "stock_code", "line_type", "amount"),
+     "dim_product": ("stock_code", "description"),
+@@ -50,16 +49,8 @@
+ """
+ 
+ 
+-class IntentError(ValueError):
+-    """A model response or transport failure suitable for an intent_error status."""
+-
+-
+ def normalized(text):
+     return "".join(unicodedata.normalize("NFKC", text).split()).casefold()
+-
+-
+-def exact_object(obj, keys):
+-    return isinstance(obj, dict) and obj.keys() == set(keys)
+ 
+ 
+ def grounded(value, question):
+@@ -99,34 +90,15 @@
+ 
+ 
+ def validate_intent(intent, question, context=None, *, effective_task=None):
+-    if not exact_object(intent, ("decision", "task", "filters", "comparison_mention", "issue")):
+-        raise IntentError("schema")
+-    decision, task, filters = intent["decision"], intent["task"], intent["filters"]
+-    if decision not in ("interpret", "clarify", "unsupported") or not isinstance(task, dict):
+-        raise IntentError("schema")
+-    if task.get("op") == "inherit":
+-        valid_task = exact_object(task, ("op",))
+-    else:
+-        valid_task = (
+-            exact_object(task, ("op", "id")) and task["op"] == "set"
+-            and isinstance(task["id"], str) and task["id"] in TASKS
+-        )
+-    if not valid_task or not exact_object(filters, SCOPE_FIELDS):
+-        raise IntentError("schema")
++    """Check evidence after the candidate has passed the structure contract."""
+     context = context or {}
+     anchor = context.get("month")
+     grounded_filters = {}
+-    for name, value in filters.items():
+-        if not isinstance(value, dict):
+-            raise IntentError("schema")
+-        operation = value.get("op")
+-        if operation == "inherit" and exact_object(value, ("op",)):
++    for name, value in intent["filters"].items():
++        operation = value["op"]
++        if operation == "inherit":
+             grounded_filters[name] = value
+             continue
+-        if not exact_object(value, ("op", "mention")) or operation not in ("set", "clear"):
+-            raise IntentError("schema")
+-        if operation == "clear" and name == "month":
+-            raise IntentError("schema")
+         mention = value["mention"]
+         if name == "month":
+             mention = period_fragment(mention, question, anchor)
+@@ -140,12 +112,10 @@
+                 continue
+             mention = None
+         if mention is None:
+-            raise IntentError("ungrounded_" + name)
++            raise IntentError("ungrounded_" + name, "grounding", "/filters/" + name + "/mention")
+         grounded_filters[name] = {**value, "mention": mention}
+     comparison = intent["comparison_mention"]
+     stated = explicit_baseline(question)
+-    if comparison is not None and not isinstance(comparison, str):
+-        raise IntentError("schema")
+     if stated and is_comparison(effective_task):
+         comparison = stated
+     elif comparison is not None:
+@@ -156,25 +126,10 @@
+             if month["op"] == "set" and MONTH_MENTION.search(month["mention"]):
+                 current, _ = resolve_month(month["mention"], anchor)
+             if stated or not is_comparison(effective_task) or not matches_previous(comparison, current):
+-                raise IntentError("ungrounded_period")
++                raise IntentError("ungrounded_period", "grounding", "/comparison_mention")
+             comparison = None
+         else:
+             comparison = grounded_comparison
+-    issue = intent["issue"]
+-    if decision == "interpret":
+-        valid_issue = issue is None
+-    elif decision == "unsupported":
+-        valid_issue = (
+-            exact_object(issue, ("reason", "capability")) and issue["reason"] == "unsupported_capability"
+-            and isinstance(issue["capability"], str) and issue["capability"] in CAPABILITIES
+-        )
+-    else:
+-        valid_issue = (
+-            exact_object(issue, ("reason", "field")) and isinstance(issue["reason"], str)
+-            and issue["field"] in ISSUE_FIELDS.get(issue["reason"], ())
+-        )
+-    if not valid_issue:
+-        raise IntentError("schema")
+     return {**intent, "filters": grounded_filters, "comparison_mention": comparison}
+ 
+ 
+@@ -212,6 +167,7 @@
+     timeout: float
+     context: dict
+     api_key: str = field(default="", repr=False)
++    output_mode: str = "json"
+ 
+     @classmethod
+     def from_env(cls, database):
+@@ -227,23 +183,40 @@
+             raise ValueError("远程模型地址需使用 HTTPS。")
+         if not math.isfinite(timeout) or timeout <= 0:
+             raise ValueError("CHATBI_MODEL_TIMEOUT 应为正数。")
+-        return cls(url + "/chat/completions", name, timeout, model_context(database), api_key)
++        mode = os.getenv("CHATBI_MODEL_OUTPUT", "json").strip()
++        if mode not in ("json", "schema"):
++            raise ValueError("CHATBI_MODEL_OUTPUT 可设为 json 或 schema。")
++        return cls(url + "/chat/completions", name, timeout, model_context(database), api_key, mode)
+ 
+     def metadata(self):
+         return {
+             "model": self.name, "prompt_sha256": sha256(PROMPT.encode("utf-8")).hexdigest(),
+             "temperature": TEMPERATURE, "seed": SEED, "max_tokens": MAX_TOKENS, "timeout_seconds": self.timeout,
+             "dictionary_version": DICTIONARY_VERSION,
++            "output_mode": self.output_mode, "intent_contract_version": CONTRACT_VERSION,
+         }
+ 
+     def __call__(self, question, state):
++        return self.request(question, state, timeout=self.timeout)
++
++    def request(self, question, state, *, timeout, problem=None):
+         headers = {"Content-Type": "application/json", "Accept": "application/json"}
+         if self.api_key:
+             headers["Authorization"] = f"Bearer {self.api_key}"
+         system = PROMPT + "\n查询上下文：" + json.dumps(self.context, ensure_ascii=False, separators=(",", ":"))
++        if problem:
++            detail = json.dumps(problem.diagnostic(), ensure_ascii=False)
++            system += "\n上一份候选未通过校验 " + detail + "。请重新根据原问句和会话生成完整的唯一 JSON 对象。"
++        output_format = {"type": "json_object"}
++        if self.output_mode == "schema":
++            output_format = {
++                "type": "json_schema",
++                "json_schema": {"name": "chatbi_intent", "strict": True, "schema": INTENT_SCHEMA},
++            }
+         body = {
+-            "model": self.name, "temperature": TEMPERATURE, "seed": SEED, "max_tokens": MAX_TOKENS,
+-            "response_format": {"type": "json_object"},
++            "model": self.name, "temperature": TEMPERATURE, "seed": SEED,
++            "max_tokens": 768 if problem and str(problem) == "incomplete" else MAX_TOKENS,
++            "response_format": output_format,
+             "messages": [
+                 {"role": "system", "content": system},
+                 {"role": "user", "content": "【本轮问句】" + question + "\n【会话状态】" + json.dumps(state, ensure_ascii=False)},
+@@ -254,13 +227,127 @@
+         if urlsplit(self.url).hostname in ("127.0.0.1", "localhost", "::1"):
+             handlers.append(ProxyHandler({}))
+         try:
+-            with build_opener(*handlers).open(request, timeout=self.timeout) as response:
+-                payload = json.loads(response.read(65536))
++            with build_opener(*handlers).open(request, timeout=timeout) as response:
++                raw = response.read(MAX_RESPONSE_BYTES + 1)
++        except HTTPError as error:
++            code = error.code
++            delay = retry_delay(error.headers.get("Retry-After")) if code == 429 else 0
++            error.close()
++            raise IntentError("http_" + str(code), retryable=code in (408, 429, 500, 502, 503, 504), delay=delay) from error
++        except (URLError, OSError) as error:
++            cause = error.reason if isinstance(error, URLError) else error
++            raise IntentError("transport", retryable=not isinstance(cause, SSLError)) from error
++        if len(raw) > MAX_RESPONSE_BYTES:
++            raise IntentError("response_too_large", "envelope")
++        try:
++            payload = decode_json(raw.decode("utf-8").strip(), "envelope")
+             choice = payload["choices"][0]
+-            if choice.get("finish_reason") != "stop":
+-                raise IntentError("incomplete")
+-            return json.loads(choice["message"]["content"])
+-        except (TimeoutError, URLError, OSError) as error:
+-            raise IntentError("transport") from error
+-        except (KeyError, IndexError, AttributeError, TypeError, UnicodeError, json.JSONDecodeError) as error:
+-            raise IntentError("schema") from error
++            message = choice["message"]
++            reason = choice["finish_reason"]
++            if message.get("tool_calls") or message.get("function_call") or reason in ("tool_calls", "function_call"):
++                raise IntentError("unexpected_tool_call", "envelope", "/choices/0/message")
++            if message.get("refusal") or reason == "content_filter":
++                raise IntentError("provider_refusal", "completion", finish_reason="content_filter")
++            if reason == "length":
++                return ModelOutput("", "length")
++            content = message["content"]
++            if not isinstance(content, str) or not isinstance(reason, str):
++                raise TypeError("Invalid content or finish reason")
++            return ModelOutput(content, reason if reason == "stop" else "other")
++        except (KeyError, IndexError, AttributeError, TypeError, UnicodeError) as error:
++            raise IntentError("response_envelope", "envelope", "/choices/0", retryable=True) from error
++
++
++def retry_delay(value):
++    if not value:
++        return 0
++    try:
++        return max(0, int(value))
++    except ValueError:
++        try:
++            return max(0, parsedate_to_datetime(value).timestamp() - time())
++        except (ValueError, TypeError, OverflowError):
++            return 0
++
++
++@dataclass
++class IntentResolution:
++    intent: dict | None = None
++    candidate_task: str | None = None
++    echoed_period: bool = False
++    attempts: list = field(default_factory=list)
++    error: IntentError | None = None
++
++    def diagnostics(self):
++        if self.error:
++            recovery = "failed"
++        elif len(self.attempts) > 1:
++            recovery = "retried"
++        elif self.attempts and self.attempts[0]["repairs"]:
++            recovery = "normalized"
++        else:
++            recovery = "direct"
++        return {"contract_version": CONTRACT_VERSION, "recovery": recovery, "attempts": self.attempts}
++
++
++def can_fill_comparison(question, context, effective_task):
++    if effective_task not in TASKS or explicit_baseline(question):
++        return False
++    if re.search(r"上周|上个?季度|上半年|去年|前年|前两个月|前\d+个?月|同比", question):
++        return False
++    return not is_comparison(effective_task) or month_start(context.get("month")) is not None
++
++
++def resolve_candidate(model, question, state, context, evidenced_task, prior_task, *, started):
++    """At most two attempts, both completed before the metric executor can run."""
++    transport = model if isinstance(model, ChatIntentModel) else None
++    deadline = started + (transport.timeout if transport else 150)
++    response = IntentResolution()
++    for index in (1, 2):
++        began = perf_counter()
++        left = deadline - began
++        if left <= 0:
++            response.error = response.error or IntentError("intent_deadline", retryable=True)
++            break
++        attempt = {"number": index, "finish_reason": None, "candidate_task": None, "repairs": []}
++        problem = response.error
++        try:
++            snapshot = deepcopy(state)
++            value = transport.request(question, snapshot, timeout=left, problem=problem) if transport else model(question, snapshot)
++            if isinstance(value, ModelOutput):
++                attempt["finish_reason"] = value.finish_reason
++            if perf_counter() >= deadline:
++                raise IntentError("intent_deadline", retryable=True)
++            raw, wrappers, _ = wire_candidate(value)
++            attempt["repairs"].extend(wrappers)
++            proposed = raw.get("task") if isinstance(raw, dict) else None
++            identifier = proposed.get("id") if isinstance(proposed, dict) else None
++            candidate = identifier if isinstance(identifier, str) and identifier in TASKS else None
++            response.candidate_task = candidate
++            attempt["candidate_task"] = candidate
++            effective = evidenced_task or candidate or prior_task
++            shaped, repairs = normalize_structure(
++                raw, comparison_can_be_null=can_fill_comparison(question, context, effective),
++            )
++            attempt["repairs"].extend(repairs)
++            attempt["shape_valid"] = True
++            intent = validate_intent(shaped, question, context, effective_task=effective)
++            if perf_counter() >= deadline:
++                raise IntentError("intent_deadline", retryable=True)
++            response.intent = intent
++            response.echoed_period = shaped["comparison_mention"] is not None and intent["comparison_mention"] is None
++            response.error = None
++        except IntentError as error:
++            response.error = error
++            attempt["error"] = error.diagnostic()
++            if error.finish_reason:
++                attempt["finish_reason"] = error.finish_reason
++        finally:
++            attempt["elapsed_ms"] = round((perf_counter() - began) * 1000)
++            response.attempts.append(attempt)
++        error = response.error
++        if not error or not error.retryable or index == 2 or perf_counter() + error.delay >= deadline:
++            break
++        if error.delay:
++            sleep(error.delay)
++    return response
+--- a/chatbi/conversation.py
++++ b/chatbi/conversation.py
+@@ -10,7 +10,7 @@
+ from .business_dictionary import COUNTRY_ALIASES
+ from .intents import MONTH_MENTION, detect_task, metric_clarification, resolve_month, unsupported_question
+ from .followup import explicit_baseline, is_comparison, scope_only, task_evidence
+-from .model_intent import IntentError, normalized, validate_intent
++from .model_intent import normalized, resolve_candidate
+ from .monthly import month_start, shift_month, validate_month
+ from .queryspec import TASKS, execute_task
+ from .warehouse import DEFAULT_DATABASE
+@@ -419,6 +419,7 @@
+     started = perf_counter()
+     intent = None
+     candidate_task = None
++    recovery = {"recovery": "not_called", "attempts": []}
+     pending = state["pending"]
+     context = pending["context"] if pending else state["context"]
+     prior_task = pending["task"] if pending else state["task"]
+@@ -449,28 +450,35 @@
+             fields["task"] = FIELD_PROMPTS["task"]
+         result = clarify(state, context, task, fields, pending.get("sku_options", []) if pending else [])
+     else:
+-        try:
+-            topic = "net_sales_change" if dashboard else None
+-            evidenced_task, task_issue = task_evidence(question, topic)
+-            model_state = {**state, "dashboard": {"topic": topic, "context": dashboard}}
+-            raw = intent_model(question, model_state)
+-            proposed = raw.get("task") if isinstance(raw, dict) else None
+-            candidate_task = proposed.get("id") if isinstance(proposed, dict) else None
+-            if not isinstance(candidate_task, str) or candidate_task not in TASKS:
+-                candidate_task = None
+-            effective_task = evidenced_task or candidate_task or prior_task
+-            if evidenced_task:
+-                provenance = "task_evidence"
+-            intent = validate_intent(raw, question, context, effective_task=effective_task)
+-            implicit_echo = raw["comparison_mention"] is not None and intent["comparison_mention"] is None
++        topic = "net_sales_change" if dashboard else None
++        evidenced_task, task_issue = task_evidence(question, topic)
++        model_state = {**state, "dashboard": {"topic": topic, "context": dashboard}}
++        if evidenced_task:
++            provenance = "task_evidence"
++        resolved = resolve_candidate(
++            intent_model, question, model_state, context, evidenced_task, prior_task, started=started,
++        )
++        candidate_task = resolved.candidate_task
++        recovery = resolved.diagnostics()
++        if resolved.error:
++            error = resolved.error
++            message = (
++                "暂时无法解析问句，请按原条件重试。" if error.retryable
++                else "问数条件或模型输出未通过校验，请重新表述要查询的指标或筛选。"
++            )
++            result = action_result(
++                state, "intent_error", message, intent_error_code=str(error),
++                intent_diagnostic=error.diagnostic(), retryable=error.retryable,
++            )
++        else:
++            intent = resolved.intent
++            implicit_echo = resolved.echoed_period
+             if intent["decision"] != "unsupported":
+                 if evidenced_task and (not pending or "task" in pending["fields"]):
+                     intent = {**intent, "task": {"op": "set", "id": evidenced_task}}
+                 if provenance != "model" and intent["decision"] == "clarify" and intent["issue"]["field"] == "task":
+                     intent = {**intent, "decision": "interpret", "issue": None}
+             result = apply_model_intent(state, question, intent, database, task_issue=task_issue)
+-        except IntentError as error:
+-            result = action_result(state, "intent_error", "暂时无法解析问句，请按原条件重试。", intent_error_code=str(error))
+     spec = result.get("query_spec")
+     alignment = {
+         "candidate_task": candidate_task, "task_source": provenance,
+@@ -483,7 +491,7 @@
+         "implicit_period_echo": implicit_echo,
+     }
+     return {
+-        **result, "intent_source": "model", "intent": intent, "alignment": alignment,
++        **result, "intent_source": "model", "intent": intent, "alignment": alignment, "intent_recovery": recovery,
+         "intent_elapsed_ms": round((perf_counter() - started) * 1000),
+     }
+ 
+--- a/chatbi/web/conversation.js
++++ b/chatbi/web/conversation.js
+@@ -15,6 +15,7 @@
+   };
+   let dashboard = { month: "2010-02", country: null, sku: null };
+   let state = null;
++  let revision = 0;
+   let busy = false;
+   let answerNumber = 0;
+ 
+@@ -70,9 +71,16 @@
+   }
+ 
+   function retryButton(action) {
++    const snapshotRevision = revision;
+     const button = element("button", "chat-secondary", "重试");
+     button.type = "button";
+-    button.addEventListener("click", action);
++    button.addEventListener("click", () => {
++      if (revision !== snapshotRevision) {
++        showStatus("会话或筛选已有更新，请按当前条件重新提问。");
++        return;
++      }
++      action();
++    });
+     return button;
+   }
+ 
+@@ -201,7 +209,7 @@
+         choose.addEventListener("click", () => selectSku(option.sku));
+         answer.append(choose);
+       }
+-      if (response.status === "query_error" || response.status === "intent_error") {
++      if (response.status === "query_error" || (response.status === "intent_error" && response.retryable)) {
+         answer.append(retryButton(() => response.retry
+           ? transition({ action: "retry", plan: response.retry })
+           : transition(action, false, payload)));
+@@ -226,7 +234,11 @@
+         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+       });
+       const data = await response.json();
+-      if (data.state) state = data.state;
++      if (data.state) {
++        const committed = ["answer", "no_data", "selection_applied"].includes(data.status);
++        if (committed || JSON.stringify(state) !== JSON.stringify(data.state)) revision += 1;
++        state = data.state;
++      }
+       if (data.status === "selection_applied") {
+         showStatus(action.action === "select_sku" ? "已选中 SKU " + action.sku + "，可继续追问。" : "");
+       } else {
+@@ -261,6 +273,7 @@
+ 
+   reset.addEventListener("click", () => {
+     state = null;
++    revision += 1;
+     history.replaceChildren();
+     history.hidden = true;
+     input.value = "";
+@@ -273,6 +286,7 @@
+   return {
+     selectSku,
+     applyDashboard(context) {
++      if (["month", "country", "sku"].some(field => dashboard[field] !== context[field])) revision += 1;
+       dashboard = { ...context };
+       if (!state) renderScope();
+     },

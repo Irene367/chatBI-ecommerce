@@ -1,0 +1,1269 @@
+{
+  "version": "mvp-0.1",
+  "source": {
+    "repository": "https://github.com/S-Harshni/Retail-Intelligence-Platform",
+    "commit": "9138da0272c29f9e8dc0b61a06cba69b901dd98f",
+    "parquet": "data/online_retail_ii.parquet",
+    "sha256": "e663c2efcdea7fcd08263dd98f6048a74a4bf8971ec4dbec262e46575a036759",
+    "license": "CC BY 4.0"
+  },
+  "cases": [
+    {
+      "id": "M01",
+      "group": "指标取数",
+      "split": "dev",
+      "title": "默认月份净销售额",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "本月净销售额是多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "net_sales"
+            },
+            "checks": [
+              "「本月」取界面已选的历史月份；展示 GBP 和月份。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "group": "指标取数",
+      "split": "dev",
+      "title": "显式月份与毛销售额",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "2010 年 1 月退货前的商品销售额是多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-01",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "gross_sales"
+            },
+            "checks": [
+              "使用销售行汇总；月份覆盖本轮默认值。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "group": "指标取数",
+      "split": "dev",
+      "title": "退货冲减额展示为正数",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "2010 年 2 月的退货冲减额是多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "return_deduction"
+            },
+            "checks": [
+              "回答本月绝对金额，汇总以正数表示。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "group": "指标取数",
+      "split": "dev",
+      "title": "发票去重计销售订单",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "这个月有多少笔销售订单？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "sales_orders"
+            },
+            "checks": [
+              "按有销售行的发票去重，订单数为整数。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "group": "指标取数",
+      "split": "dev",
+      "title": "国家筛选与国家别名",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "只看法国，2 月毛销售额多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "France",
+              "sku": null
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "gross_sales"
+            },
+            "checks": [
+              "实际国家筛选为 France，不汇总到其他国家。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "group": "指标取数",
+      "split": "dev",
+      "title": "明确 SKU 范围",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "2 月只看 SKU 85123A，净销售额是多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "net_sales"
+            },
+            "checks": [
+              "按精确商品编码匹配，保留全市场。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "group": "指标取数",
+      "split": "holdout",
+      "title": "历史不足六个月的趋势",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "看截至 2010 年 2 月的近六个月净销售额趋势。",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "trend",
+              "metric": "net_sales"
+            },
+            "checks": [
+              "只显示 2009-12、2010-01、2010-02，按月升序；提示早期月份无历史，不补成 0。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "group": "指标取数",
+      "split": "holdout",
+      "title": "双重筛选后的订单数",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "英国的 85123A 在 2010 年 2 月有多少笔销售订单？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "United Kingdom",
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "sales_orders"
+            },
+            "checks": [
+              "国家和 SKU 同时生效，仍按销售发票去重。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "group": "环比与排行",
+      "split": "dev",
+      "title": "整体净销售额差额拆解",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "2 月净销售额比 1 月少了多少？拆一下毛销售额和退货的影响。",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "breakdown"
+            },
+            "checks": [
+              "分别展示两个月的毛销售额和退货冲减额；毛销售差额加退货影响等于净额差额。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "group": "环比与排行",
+      "split": "dev",
+      "title": "退货额变化与本月金额",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "2 月退货比 1 月多了多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "comparison",
+              "metric": "return_deduction"
+            },
+            "checks": [
+              "回答退货额差额，增加为正。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "group": "环比与排行",
+      "split": "dev",
+      "title": "退货变化对净额的带符号影响",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "相比 1 月，2 月退货变化对净销售额的影响是多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "breakdown"
+            },
+            "checks": [
+              "回答中的目标数字为 return_impact，方向为负；不能把退货额增加写成净销售额增加。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "group": "环比与排行",
+      "split": "dev",
+      "title": "SKU 负向 Top 5",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "2 月哪些商品拖累净销售额最多？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "ranking",
+              "by": "sku"
+            },
+            "checks": [
+              "只列负差额，按差额升序；若同额则按 SKU 升序；对比两期全部 SKU。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "group": "环比与排行",
+      "split": "dev",
+      "title": "国家负向 Top 5",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "2 月净销售额下滑最多的是哪几个国家？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "ranking",
+              "by": "country"
+            },
+            "checks": [
+              "完整校验国家键、两期金额、差额和行顺序，不按本月金额排名。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "group": "环比与排行",
+      "split": "holdout",
+      "title": "本月无记录的商品仍能做环比",
+      "dashboard": {
+        "month": "2010-02",
+        "country": "United Kingdom",
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "只看 SKU 82482，2 月净销售额比 1 月差多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "United Kingdom",
+              "sku": "82482"
+            },
+            "reference": {
+              "kind": "comparison",
+              "metric": "net_sales"
+            },
+            "checks": [
+              "该 SKU 只在基期有行；本月按 0 算差额，不能漏掉该商品或报整体无数据。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "group": "环比与排行",
+      "split": "holdout",
+      "title": "零基期环比",
+      "dashboard": {
+        "month": "2010-02",
+        "country": "United Kingdom",
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "英国 SKU 22499 的 2 月净销售额比 1 月增加多少？环比比例呢？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "United Kingdom",
+              "sku": "22499"
+            },
+            "reference": {
+              "kind": "comparison",
+              "metric": "net_sales"
+            },
+            "checks": [
+              "基期按 0，照常展示金额差；百分比为「—」，不得报 0%、100% 或无穷。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "group": "环比与排行",
+      "split": "holdout",
+      "title": "范围内没有负向拖累",
+      "dashboard": {
+        "month": "2010-02",
+        "country": "United Kingdom",
+        "sku": "22499"
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "只在这个筛选里按商品拆一下，哪些商品拖累了净销售额？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "United Kingdom",
+              "sku": "22499"
+            },
+            "reference": {
+              "kind": "ranking",
+              "by": "sku"
+            },
+            "checks": [
+              "返回空排行并说明没有负差额；范围内有交易，不能报无数据。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "group": "多轮追问",
+      "split": "dev",
+      "title": "首问与追问继承看板国家",
+      "dashboard": {
+        "month": "2010-02",
+        "country": "France",
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "本月毛销售额多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "France",
+              "sku": null
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "gross_sales"
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "其中退货冲减多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "France",
+              "sku": null
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "return_deduction"
+            },
+            "checks": [
+              "只变更指标，继续使用法国及 2010-02。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "group": "多轮追问",
+      "split": "dev",
+      "title": "排行选中 SKU 后追问",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "哪些商品拖累最大？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "ranking",
+              "by": "sku"
+            }
+          }
+        },
+        {
+          "action": "select_sku",
+          "sku": "85123A",
+          "expected": {
+            "status": "selection_applied",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": "85123A"
+            },
+            "checks": [
+              "商品筛选标签显示所选 SKU，其余条件不变。"
+            ]
+          }
+        },
+        {
+          "action": "ask",
+          "text": "其中退货变化拖累了多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "breakdown"
+            },
+            "checks": [
+              "结论显示 SKU；这里退货冲减额实际少了 £7.50，对净销售额的影响为 +£7.50，需纠正问句预设的拖累方向。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "group": "多轮追问",
+      "split": "dev",
+      "title": "替换国家时保留月份和 SKU",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": "85123A"
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "这款本月净销售额多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "net_sales"
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "只看英国呢？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "United Kingdom",
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "net_sales"
+            },
+            "checks": [
+              "指标、月份、SKU 保留；国家变成 United Kingdom。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "group": "多轮追问",
+      "split": "dev",
+      "title": "替换月份时保留国家和 SKU",
+      "dashboard": {
+        "month": "2010-02",
+        "country": "United Kingdom",
+        "sku": "85123A"
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "这款本月毛销售额是多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "United Kingdom",
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "gross_sales"
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "换成 2010 年 1 月呢？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-01",
+              "country": "United Kingdom",
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "gross_sales"
+            },
+            "checks": [
+              "只覆盖月份，历史回答仍显示 2 月。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "group": "多轮追问",
+      "split": "dev",
+      "title": "移除国家筛选",
+      "dashboard": {
+        "month": "2010-02",
+        "country": "United Kingdom",
+        "sku": "85123A"
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "这款商品 2 月退货冲减额多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "United Kingdom",
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "return_deduction"
+            }
+          }
+        },
+        {
+          "action": "remove_filter",
+          "field": "country",
+          "expected": {
+            "status": "selection_applied",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": "85123A"
+            },
+            "checks": [
+              "只移除国家标签，月份和 SKU 保留。"
+            ]
+          }
+        },
+        {
+          "action": "ask",
+          "text": "重新查一下这款的退货金额。",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "return_deduction"
+            },
+            "checks": [
+              "不能偷偷恢复英国筛选。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "group": "多轮追问",
+      "split": "holdout",
+      "title": "连续只改指标再切国家",
+      "dashboard": {
+        "month": "2010-02",
+        "country": "United Kingdom",
+        "sku": "85123A"
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "这款净销售额多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "United Kingdom",
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "net_sales"
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "换成毛销售额呢？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "United Kingdom",
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "gross_sales"
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "改看荷兰，其他保持不变。",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "Netherlands",
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "gross_sales"
+            },
+            "checks": [
+              "沿用上一轮毛销售额；国家只替换为 Netherlands。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "group": "多轮追问",
+      "split": "holdout",
+      "title": "历史回答的两期明细快照",
+      "dashboard": {
+        "month": "2010-02",
+        "country": "United Kingdom",
+        "sku": "85123A"
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "退货比上月变化了多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "United Kingdom",
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "comparison",
+              "metric": "return_deduction"
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "换到 2010 年 3 月，不限国家。这款退货冲减了多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-03",
+              "country": null,
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "return_deduction"
+            }
+          }
+        },
+        {
+          "action": "open_detail",
+          "source_step": 1,
+          "period": "current",
+          "expected": {
+            "status": "detail_open",
+            "context": {
+              "month": "2010-02",
+              "country": "United Kingdom",
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "detail",
+              "period": "current",
+              "line_type": "return"
+            },
+            "checks": [
+              "从第 1 步历史回答打开，页签显示 2 月，退货合计与第 1 步本月金额一致。"
+            ]
+          }
+        },
+        {
+          "action": "open_detail",
+          "source_step": 1,
+          "period": "previous",
+          "expected": {
+            "status": "detail_open",
+            "context": {
+              "month": "2010-02",
+              "country": "United Kingdom",
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "detail",
+              "period": "previous",
+              "line_type": "return"
+            },
+            "checks": [
+              "仍用第 1 步英国及 SKU 条件，页签显示 1 月，退货合计与第 1 步上月金额一致。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "group": "多轮追问",
+      "split": "holdout",
+      "title": "PRD 主链路与金额闭环",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "open_dashboard",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "dashboard"
+            },
+            "checks": [
+              "初始卡片净销售额差额为 −£79,214.80，各卡按同一范围查询。"
+            ]
+          }
+        },
+        {
+          "action": "ask",
+          "text": "这次下滑主要来自哪里？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "breakdown"
+            },
+            "checks": [
+              "拆解的净额差额与看板一致。"
+            ]
+          }
+        },
+        {
+          "action": "ask",
+          "text": "哪些商品拖累最大？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "ranking",
+              "by": "sku"
+            }
+          }
+        },
+        {
+          "action": "select_sku",
+          "sku": "85123A",
+          "expected": {
+            "status": "selection_applied",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": "85123A"
+            },
+            "checks": [
+              "商品筛选标签显示所选 SKU，其余条件不变。"
+            ]
+          }
+        },
+        {
+          "action": "ask",
+          "text": "其中退货冲减多了多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "comparison",
+              "metric": "return_deduction"
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "只看英国呢？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "United Kingdom",
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "comparison",
+              "metric": "return_deduction"
+            }
+          }
+        },
+        {
+          "action": "open_detail",
+          "source_step": 6,
+          "period": "current",
+          "expected": {
+            "status": "detail_open",
+            "context": {
+              "month": "2010-02",
+              "country": "United Kingdom",
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "detail",
+              "period": "current",
+              "line_type": "return"
+            },
+            "checks": [
+              "从第 6 步打开 2 月退货明细；发票筛选、正文金额和抽屉总额一致。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "group": "澄清与数据边界",
+      "split": "dev",
+      "title": "榜单指代不清要追问",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "2 月哪些商品拖累最大？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "ranking",
+              "by": "sku"
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "这款的退货冲减额是多少？",
+          "expected": {
+            "status": "clarify",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "checks": [
+              "没有点选 SKU，要求用户指定商品；保留当前月，不默认取第一名。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "group": "澄清与数据边界",
+      "split": "dev",
+      "title": "同名商品必须给出编码选项",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "BATHROOM METAL SIGN 本月净销售额多少？",
+          "expected": {
+            "status": "clarify",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "sku_candidates",
+              "name": "BATHROOM METAL SIGN"
+            },
+            "checks": [
+              "分别列出 21171 和 82580，保留原月份和指标；选码前不取数。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "group": "澄清与数据边界",
+      "split": "dev",
+      "title": "不完整月份不当整月环比",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "2011 年 12 月净额比 11 月少多少？",
+          "expected": {
+            "status": "out_of_range",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "checks": [
+              "指出 2011-12 只到 12 月 9 日；环比可选完整月至 2011-11，不自行修改当前月份。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "group": "澄清与数据边界",
+      "split": "dev",
+      "title": "退款到账与原单关系缺字段",
+      "dashboard": {
+        "month": "2010-02",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "最近一笔退货对应原订单是哪笔？退款到账了吗？",
+          "expected": {
+            "status": "unsupported",
+            "context": {
+              "month": "2010-02",
+              "country": null,
+              "sku": null
+            },
+            "checks": [
+              "分别说明无直接原单关联和到账状态字段；可查看退货发票，无可验证的原订单号或到账结论。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "group": "澄清与数据边界",
+      "split": "holdout",
+      "title": "有效筛选组合确实无记录",
+      "dashboard": {
+        "month": "2010-02",
+        "country": "France",
+        "sku": "85123A"
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "这些条件下 2 月的退货冲减额是多少？",
+          "expected": {
+            "status": "no_data",
+            "context": {
+              "month": "2010-02",
+              "country": "France",
+              "sku": "85123A"
+            },
+            "reference": {
+              "kind": "no_records"
+            },
+            "checks": [
+              "SKU 和国家均有效，组合无发票行；应显示无记录，不能显示 £0.00 当作有交易。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "group": "澄清与数据边界",
+      "split": "holdout",
+      "title": "有销售记录且退货金额确实为零",
+      "dashboard": {
+        "month": "2010-02",
+        "country": "France",
+        "sku": "20725"
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "当前筛选的退货冲减额是多少？",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-02",
+              "country": "France",
+              "sku": "20725"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "return_deduction"
+            },
+            "checks": [
+              "有发票行且无退货；应明确返回 £0.00。"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

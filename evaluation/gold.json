@@ -1,0 +1,564 @@
+{
+  "version": "mvp-0.1",
+  "source": {
+    "repository": "https://github.com/S-Harshni/Retail-Intelligence-Platform",
+    "commit": "9138da0272c29f9e8dc0b61a06cba69b901dd98f",
+    "parquet": "data/online_retail_ii.parquet",
+    "sha256": "e663c2efcdea7fcd08263dd98f6048a74a4bf8971ec4dbec262e46575a036759",
+    "license": "CC BY 4.0"
+  },
+  "results": {
+    "M01.1": {
+      "metric": "net_sales",
+      "value": "527144.16",
+      "row_count": 28691
+    },
+    "M02.1": {
+      "metric": "gross_sales",
+      "value": "613824.59",
+      "row_count": 31113
+    },
+    "M03.1": {
+      "metric": "return_deduction",
+      "value": "12584.39",
+      "row_count": 28691
+    },
+    "M04.1": {
+      "metric": "sales_orders",
+      "value": 1189,
+      "row_count": 28691
+    },
+    "M05.1": {
+      "metric": "gross_sales",
+      "value": "8073.16",
+      "row_count": 387
+    },
+    "M06.1": {
+      "metric": "net_sales",
+      "value": "7975.17",
+      "row_count": 221
+    },
+    "M07.1": {
+      "metric": "net_sales",
+      "series": [
+        {
+          "month": "2009-12",
+          "value": "781378.55"
+        },
+        {
+          "month": "2010-01",
+          "value": "606358.96"
+        },
+        {
+          "month": "2010-02",
+          "value": "527144.16"
+        }
+      ]
+    },
+    "M08.1": {
+      "metric": "sales_orders",
+      "value": 198,
+      "row_count": 213
+    },
+    "C01.1": {
+      "previous_month": "2010-01",
+      "previous": {
+        "gross_sales": "613824.59",
+        "return_deduction": "7465.63",
+        "net_sales": "606358.96"
+      },
+      "current": {
+        "gross_sales": "539728.55",
+        "return_deduction": "12584.39",
+        "net_sales": "527144.16"
+      },
+      "gross_delta": "-74096.04",
+      "return_delta": "5118.76",
+      "return_impact": "-5118.76",
+      "net_delta": "-79214.80"
+    },
+    "C02.1": {
+      "metric": "return_deduction",
+      "previous": "7465.63",
+      "current": "12584.39",
+      "delta": "5118.76",
+      "has_percentage_base": true
+    },
+    "C03.1": {
+      "previous_month": "2010-01",
+      "previous": {
+        "gross_sales": "613824.59",
+        "return_deduction": "7465.63",
+        "net_sales": "606358.96"
+      },
+      "current": {
+        "gross_sales": "539728.55",
+        "return_deduction": "12584.39",
+        "net_sales": "527144.16"
+      },
+      "gross_delta": "-74096.04",
+      "return_delta": "5118.76",
+      "return_impact": "-5118.76",
+      "net_delta": "-79214.80"
+    },
+    "C04.1": {
+      "by": "sku",
+      "rows": [
+        {
+          "key": "20748",
+          "previous": "10248.60",
+          "current": "762.91",
+          "delta": "-9485.69"
+        },
+        {
+          "key": "85123A",
+          "previous": "14643.79",
+          "current": "7975.17",
+          "delta": "-6668.62"
+        },
+        {
+          "key": "20679",
+          "previous": "4607.39",
+          "current": "698.88",
+          "delta": "-3908.51"
+        },
+        {
+          "key": "15056BL",
+          "previous": "4490.53",
+          "current": "1776.87",
+          "delta": "-2713.66"
+        },
+        {
+          "key": "47502",
+          "previous": "2741.53",
+          "current": "150.49",
+          "delta": "-2591.04"
+        }
+      ]
+    },
+    "C05.1": {
+      "by": "country",
+      "rows": [
+        {
+          "key": "United Kingdom",
+          "previous": "478427.12",
+          "current": "440169.49",
+          "delta": "-38257.63"
+        },
+        {
+          "key": "EIRE",
+          "previous": "58049.03",
+          "current": "20359.25",
+          "delta": "-37689.78"
+        },
+        {
+          "key": "Netherlands",
+          "previous": "29167.77",
+          "current": "16849.39",
+          "delta": "-12318.38"
+        },
+        {
+          "key": "Greece",
+          "previous": "4798.35",
+          "current": "0.00",
+          "delta": "-4798.35"
+        },
+        {
+          "key": "Germany",
+          "previous": "10752.35",
+          "current": "7718.25",
+          "delta": "-3034.10"
+        }
+      ]
+    },
+    "C06.1": {
+      "metric": "net_sales",
+      "previous": "1729.33",
+      "current": "0.00",
+      "delta": "-1729.33",
+      "has_percentage_base": true
+    },
+    "C07.1": {
+      "metric": "net_sales",
+      "previous": "0.00",
+      "current": "1264.48",
+      "delta": "1264.48",
+      "has_percentage_base": false
+    },
+    "C08.1": {
+      "by": "sku",
+      "rows": []
+    },
+    "F01.1": {
+      "metric": "gross_sales",
+      "value": "8073.16",
+      "row_count": 387
+    },
+    "F01.2": {
+      "metric": "return_deduction",
+      "value": "43.15",
+      "row_count": 387
+    },
+    "F02.1": {
+      "by": "sku",
+      "rows": [
+        {
+          "key": "20748",
+          "previous": "10248.60",
+          "current": "762.91",
+          "delta": "-9485.69"
+        },
+        {
+          "key": "85123A",
+          "previous": "14643.79",
+          "current": "7975.17",
+          "delta": "-6668.62"
+        },
+        {
+          "key": "20679",
+          "previous": "4607.39",
+          "current": "698.88",
+          "delta": "-3908.51"
+        },
+        {
+          "key": "15056BL",
+          "previous": "4490.53",
+          "current": "1776.87",
+          "delta": "-2713.66"
+        },
+        {
+          "key": "47502",
+          "previous": "2741.53",
+          "current": "150.49",
+          "delta": "-2591.04"
+        }
+      ]
+    },
+    "F02.3": {
+      "previous_month": "2010-01",
+      "previous": {
+        "gross_sales": "14706.69",
+        "return_deduction": "62.90",
+        "net_sales": "14643.79"
+      },
+      "current": {
+        "gross_sales": "8030.57",
+        "return_deduction": "55.40",
+        "net_sales": "7975.17"
+      },
+      "gross_delta": "-6676.12",
+      "return_delta": "-7.50",
+      "return_impact": "7.50",
+      "net_delta": "-6668.62"
+    },
+    "F03.1": {
+      "metric": "net_sales",
+      "value": "7975.17",
+      "row_count": 221
+    },
+    "F03.2": {
+      "metric": "net_sales",
+      "value": "7280.07",
+      "row_count": 213
+    },
+    "F04.1": {
+      "metric": "gross_sales",
+      "value": "7317.77",
+      "row_count": 213
+    },
+    "F04.2": {
+      "metric": "gross_sales",
+      "value": "12678.44",
+      "row_count": 270
+    },
+    "F05.1": {
+      "metric": "return_deduction",
+      "value": "37.70",
+      "row_count": 213
+    },
+    "F05.3": {
+      "metric": "return_deduction",
+      "value": "55.40",
+      "row_count": 221
+    },
+    "F06.1": {
+      "metric": "net_sales",
+      "value": "7280.07",
+      "row_count": 213
+    },
+    "F06.2": {
+      "metric": "gross_sales",
+      "value": "7317.77",
+      "row_count": 213
+    },
+    "F06.3": {
+      "metric": "gross_sales",
+      "value": "489.60",
+      "row_count": 1
+    },
+    "F07.1": {
+      "metric": "return_deduction",
+      "previous": "62.90",
+      "current": "37.70",
+      "delta": "-25.20",
+      "has_percentage_base": true
+    },
+    "F07.2": {
+      "metric": "return_deduction",
+      "value": "100.60",
+      "row_count": 292
+    },
+    "F07.3": {
+      "month": "2010-02",
+      "line_type": "return",
+      "row_count": 7,
+      "signed_total": "-37.70",
+      "display_total": "37.70",
+      "audit_sample": [
+        {
+          "invoice": "C499328",
+          "invoice_date": "2010-02-26",
+          "sku": "85123A",
+          "country": "United Kingdom",
+          "quantity": -1,
+          "unit_price": "2.55",
+          "amount": "-2.55",
+          "line_type": "return"
+        },
+        {
+          "invoice": "C499037",
+          "invoice_date": "2010-02-24",
+          "sku": "85123A",
+          "country": "United Kingdom",
+          "quantity": -1,
+          "unit_price": "2.55",
+          "amount": "-2.55",
+          "line_type": "return"
+        },
+        {
+          "invoice": "C498703",
+          "invoice_date": "2010-02-22",
+          "sku": "85123A",
+          "country": "United Kingdom",
+          "quantity": -5,
+          "unit_price": "2.55",
+          "amount": "-12.75",
+          "line_type": "return"
+        }
+      ]
+    },
+    "F07.4": {
+      "month": "2010-01",
+      "line_type": "return",
+      "row_count": 10,
+      "signed_total": "-62.90",
+      "display_total": "62.90",
+      "audit_sample": [
+        {
+          "invoice": "C496243",
+          "invoice_date": "2010-01-29",
+          "sku": "85123A",
+          "country": "United Kingdom",
+          "quantity": -2,
+          "unit_price": "2.55",
+          "amount": "-5.10",
+          "line_type": "return"
+        },
+        {
+          "invoice": "C496000",
+          "invoice_date": "2010-01-28",
+          "sku": "85123A",
+          "country": "United Kingdom",
+          "quantity": -6,
+          "unit_price": "2.95",
+          "amount": "-17.70",
+          "line_type": "return"
+        },
+        {
+          "invoice": "C496084",
+          "invoice_date": "2010-01-28",
+          "sku": "85123A",
+          "country": "United Kingdom",
+          "quantity": -1,
+          "unit_price": "2.95",
+          "amount": "-2.95",
+          "line_type": "return"
+        }
+      ]
+    },
+    "F08.1": {
+      "previous_month": "2010-01",
+      "previous": {
+        "gross_sales": "613824.59",
+        "return_deduction": "7465.63",
+        "net_sales": "606358.96",
+        "sales_orders": 1049
+      },
+      "current": {
+        "gross_sales": "539728.55",
+        "return_deduction": "12584.39",
+        "net_sales": "527144.16",
+        "sales_orders": 1189
+      },
+      "gross_delta": "-74096.04",
+      "return_delta": "5118.76",
+      "return_impact": "-5118.76",
+      "net_delta": "-79214.80",
+      "orders_delta": 140
+    },
+    "F08.2": {
+      "previous_month": "2010-01",
+      "previous": {
+        "gross_sales": "613824.59",
+        "return_deduction": "7465.63",
+        "net_sales": "606358.96"
+      },
+      "current": {
+        "gross_sales": "539728.55",
+        "return_deduction": "12584.39",
+        "net_sales": "527144.16"
+      },
+      "gross_delta": "-74096.04",
+      "return_delta": "5118.76",
+      "return_impact": "-5118.76",
+      "net_delta": "-79214.80"
+    },
+    "F08.3": {
+      "by": "sku",
+      "rows": [
+        {
+          "key": "20748",
+          "previous": "10248.60",
+          "current": "762.91",
+          "delta": "-9485.69"
+        },
+        {
+          "key": "85123A",
+          "previous": "14643.79",
+          "current": "7975.17",
+          "delta": "-6668.62"
+        },
+        {
+          "key": "20679",
+          "previous": "4607.39",
+          "current": "698.88",
+          "delta": "-3908.51"
+        },
+        {
+          "key": "15056BL",
+          "previous": "4490.53",
+          "current": "1776.87",
+          "delta": "-2713.66"
+        },
+        {
+          "key": "47502",
+          "previous": "2741.53",
+          "current": "150.49",
+          "delta": "-2591.04"
+        }
+      ]
+    },
+    "F08.5": {
+      "metric": "return_deduction",
+      "previous": "62.90",
+      "current": "55.40",
+      "delta": "-7.50",
+      "has_percentage_base": true
+    },
+    "F08.6": {
+      "metric": "return_deduction",
+      "previous": "62.90",
+      "current": "37.70",
+      "delta": "-25.20",
+      "has_percentage_base": true
+    },
+    "F08.7": {
+      "month": "2010-02",
+      "line_type": "return",
+      "row_count": 7,
+      "signed_total": "-37.70",
+      "display_total": "37.70",
+      "audit_sample": [
+        {
+          "invoice": "C499328",
+          "invoice_date": "2010-02-26",
+          "sku": "85123A",
+          "country": "United Kingdom",
+          "quantity": -1,
+          "unit_price": "2.55",
+          "amount": "-2.55",
+          "line_type": "return"
+        },
+        {
+          "invoice": "C499037",
+          "invoice_date": "2010-02-24",
+          "sku": "85123A",
+          "country": "United Kingdom",
+          "quantity": -1,
+          "unit_price": "2.55",
+          "amount": "-2.55",
+          "line_type": "return"
+        },
+        {
+          "invoice": "C498703",
+          "invoice_date": "2010-02-22",
+          "sku": "85123A",
+          "country": "United Kingdom",
+          "quantity": -5,
+          "unit_price": "2.55",
+          "amount": "-12.75",
+          "line_type": "return"
+        }
+      ]
+    },
+    "B01.1": {
+      "by": "sku",
+      "rows": [
+        {
+          "key": "20748",
+          "previous": "10248.60",
+          "current": "762.91",
+          "delta": "-9485.69"
+        },
+        {
+          "key": "85123A",
+          "previous": "14643.79",
+          "current": "7975.17",
+          "delta": "-6668.62"
+        },
+        {
+          "key": "20679",
+          "previous": "4607.39",
+          "current": "698.88",
+          "delta": "-3908.51"
+        },
+        {
+          "key": "15056BL",
+          "previous": "4490.53",
+          "current": "1776.87",
+          "delta": "-2713.66"
+        },
+        {
+          "key": "47502",
+          "previous": "2741.53",
+          "current": "150.49",
+          "delta": "-2591.04"
+        }
+      ]
+    },
+    "B02.1": {
+      "candidate_skus": [
+        "21171",
+        "82580"
+      ]
+    },
+    "B05.1": {
+      "row_count": 0
+    },
+    "B06.1": {
+      "metric": "return_deduction",
+      "value": "0.00",
+      "row_count": 4
+    }
+  }
+}

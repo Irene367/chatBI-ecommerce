@@ -1,0 +1,6 @@
+/data/*.duckdb
+/data/*.duckdb.wal
+/data/.retail-build-*/
+.venv/
+__pycache__/
+.model-cache/

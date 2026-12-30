@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>月度净销售额拆解 · 电商 ChatBI</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>电商 ChatBI</span>
+      <nav class="header-actions" aria-label="页面导航">
+        <a class="source-link" href="#chat-title">问数</a>
+        <a class="source-link" href="https://archive.ics.uci.edu/dataset/502/online+retail+ii" target="_blank" rel="noopener">数据来源 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="frame">
+    <div class="page-heading">
+      <h1>月度净销售额拆解</h1>
+      <p>对比所选月份与上月，查看毛销售额和退货对净额的影响。</p>
+    </div>
+
+    <form id="filters" class="filters" aria-label="查询筛选">
+      <div class="field">
+        <label for="month">月份</label>
+        <select id="month" name="month" required disabled></select>
+      </div>
+      <div class="field">
+        <label for="country">国家</label>
+        <select id="country" name="country" disabled>
+          <option value="">全市场</option>
+        </select>
+      </div>
+      <div class="field sku-field">
+        <label for="sku">商品 SKU</label>
+        <div class="sku-picker" id="sku-picker">
+          <div class="sku-input-wrap">
+            <input id="sku" type="text" role="combobox" aria-expanded="false" aria-controls="sku-options"
+                   aria-autocomplete="list" autocomplete="off" placeholder="全部商品 · 搜索编码或名称" disabled>
+            <button id="sku-clear" class="sku-clear" type="button" aria-label="清除商品筛选" hidden>×</button>
+          </div>
+          <ul id="sku-options" class="sku-options" role="listbox" aria-label="匹配商品" hidden></ul>
+          <span id="sku-empty" class="sku-options sku-empty" role="status" hidden>没有匹配的商品</span>
+        </div>
+      </div>
+      <button id="apply" class="apply" type="submit" disabled>查询</button>
+    </form>
+
+    <div id="notice" class="notice" role="status" aria-live="polite">
+      <span id="notice-text">正在读取筛选选项…</span>
+      <button id="retry" type="button" hidden>重试</button>
+    </div>
+
+    <section id="results" aria-label="月度对比结果" aria-busy="false" hidden>
+      <div class="overview">
+        <div class="overview-main">
+          <div class="overview-label">本月净销售额 <span id="current-period"></span></div>
+          <div class="overview-value" id="net-current"></div>
+        </div>
+        <div class="overview-compare">
+          <div class="overview-label">较上月 <span id="previous-period"></span></div>
+          <div class="overview-delta" id="net-delta"></div>
+          <div class="overview-previous">上月净销售额 <strong id="net-previous"></strong></div>
+        </div>
+        <div class="overview-scope" id="scope-label"></div>
+      </div>
+
+      <div class="cards">
+        <section class="panel" aria-labelledby="comparison-title">
+          <h2 id="comparison-title">两期金额对比</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">指标</th><th scope="col" id="prev-column">上月</th><th scope="col" id="curr-column">本月</th><th scope="col">环比差额</th></tr></thead>
+              <tbody id="comparison"></tbody>
+            </table>
+          </div>
+          <p class="metric-note">退货冲减额按退货发票日期归属，以正金额展示。</p>
+        </section>
+        <section class="panel attribution" aria-labelledby="attribution-title">
+          <h2 id="attribution-title">净销售额变化拆解</h2>
+          <div class="attribution-scale" aria-hidden="true"><span>减少</span><span>增加</span></div>
+          <div class="driver">
+            <div class="driver-label"><span>毛销售额变化</span><strong id="gross-change"></strong></div>
+            <div class="bar-track" aria-hidden="true"><div id="gross-bar" class="bar"></div></div>
+          </div>
+          <div class="driver">
+            <div class="driver-label"><span>退货变化对净额的影响</span><strong id="return-impact"></strong></div>
+            <div class="bar-track" aria-hidden="true"><div id="impact-bar" class="bar"></div></div>
+          </div>
+          <p class="metric-note">净销售额变化 = 毛销售额变化 + 退货影响</p>
+        </section>
+      </div>
+      <section class="panel ranking" aria-labelledby="ranking-title">
+        <div class="ranking-heading">
+          <h2 id="ranking-title">商品拖累排行</h2>
+          <p>按净销售额环比减少金额排列，最多 5 项。</p>
+        </div>
+        <div id="ranking-message" class="ranking-message" role="status" hidden>
+          <span id="ranking-message-text"></span>
+          <button id="ranking-retry" type="button" hidden>重试</button>
+        </div>
+        <div class="table-wrap" id="ranking-table" hidden>
+          <table aria-labelledby="ranking-title">
+            <thead><tr>
+              <th scope="col">名次</th><th scope="col">商品 / SKU</th>
+              <th scope="col" id="ranking-prev-column">上月净销售额</th>
+              <th scope="col" id="ranking-curr-column">本月净销售额</th>
+              <th scope="col">环比差额</th>
+            </tr></thead>
+            <tbody id="ranking-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+    <section id="chat" class="panel chat-panel" aria-labelledby="chat-title">
+      <div class="chat-heading">
+        <h2 id="chat-title">问数</h2>
+        <button id="chat-new" class="chat-new" type="button">新会话</button>
+      </div>
+      <div id="chat-scope" class="chat-scope" aria-label="当前问数筛选"></div>
+      <div id="chat-history" class="chat-history" role="log" aria-live="polite" aria-label="问数记录" hidden></div>
+      <p id="chat-status" class="chat-status" role="status" hidden></p>
+      <form id="chat-form" class="chat-form">
+        <label class="visually-hidden" for="chat-question">问数问题</label>
+        <input id="chat-question" type="text" placeholder="例如：哪些商品拖累最大？" maxlength="600" required>
+        <button id="chat-send" class="apply" type="submit">发送</button>
+      </form>
+    </section>
+  </main>
+  <dialog id="invoice-drawer" class="invoice-drawer" aria-labelledby="invoice-title">
+    <header class="invoice-heading">
+      <div>
+        <h2 id="invoice-title">退货发票明细</h2>
+        <p id="invoice-scope" class="invoice-scope"></p>
+      </div>
+      <button id="invoice-close" class="invoice-close" type="button" aria-label="关闭退货发票明细" autofocus>×</button>
+    </header>
+    <div class="invoice-content">
+      <div id="invoice-periods" class="invoice-periods" role="group" aria-label="明细期间"></div>
+      <dl id="invoice-summary" class="invoice-summary" hidden>
+        <div><dt>原回答金额</dt><dd id="invoice-expected"></dd></div>
+        <div><dt>本次明细汇总</dt><dd id="invoice-total"></dd><small id="invoice-signed"></small></div>
+        <div><dt>明细行数</dt><dd id="invoice-count"></dd></div>
+      </dl>
+      <div class="invoice-feedback">
+        <p id="invoice-notice" class="invoice-notice" role="status" hidden></p>
+        <button id="invoice-retry" class="chat-secondary" type="button" hidden>重试</button>
+      </div>
+      <div id="invoice-table" class="table-wrap invoice-table" hidden>
+        <table aria-label="退货发票商品行">
+          <thead><tr>
+            <th scope="col">发票号</th><th scope="col">日期</th><th scope="col">SKU</th>
+            <th scope="col">商品名称</th><th scope="col">国家</th><th scope="col">数量</th>
+            <th scope="col">单价</th><th scope="col">行金额</th><th scope="col">类型</th>
+          </tr></thead>
+          <tbody id="invoice-rows"></tbody>
+        </table>
+      </div>
+      <div id="invoice-pagination" class="invoice-pagination" hidden>
+        <button id="invoice-page-previous" class="chat-secondary" type="button">上一页</button>
+        <span id="invoice-page-label"></span>
+        <button id="invoice-page-next" class="chat-secondary" type="button">下一页</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

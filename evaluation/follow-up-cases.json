@@ -1,0 +1,610 @@
+{
+  "version": "07",
+  "cases": [
+    {
+      "id": "I01",
+      "split": "independent",
+      "title": "从全市场整体拆解到德国商品退货",
+      "dashboard": {
+        "month": "2010-05",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "open_dashboard",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-05",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "dashboard"
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "回看这个月的净销售额降幅，毛销和退货分别解释了多少？",
+          "follow_up": false,
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-05",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "breakdown"
+            },
+            "query_spec": {
+              "kind": "breakdown",
+              "metric": "net_sales",
+              "focus": "net_delta",
+              "previous_month": "2010-04",
+              "by": null
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "找出净额下滑最大的前几件商品。",
+          "follow_up": true,
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-05",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "ranking",
+              "by": "sku"
+            },
+            "query_spec": {
+              "kind": "ranking",
+              "metric": "net_sales",
+              "focus": "net_delta",
+              "previous_month": "2010-04",
+              "by": "sku"
+            }
+          }
+        },
+        {
+          "action": "select_sku",
+          "sku": "22423",
+          "expected": {
+            "status": "selection_applied",
+            "context": {
+              "month": "2010-05",
+              "country": null,
+              "sku": "22423"
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "对这件商品，退货冲减多了多少钱？",
+          "follow_up": true,
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-05",
+              "country": null,
+              "sku": "22423"
+            },
+            "reference": {
+              "kind": "comparison",
+              "metric": "return_deduction"
+            },
+            "query_spec": {
+              "kind": "comparison",
+              "metric": "return_deduction",
+              "focus": "return_delta",
+              "previous_month": "2010-04",
+              "by": null
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "市场切到德国，其他保持不变。",
+          "follow_up": true,
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-05",
+              "country": "Germany",
+              "sku": "22423"
+            },
+            "reference": {
+              "kind": "comparison",
+              "metric": "return_deduction"
+            },
+            "query_spec": {
+              "kind": "comparison",
+              "metric": "return_deduction",
+              "focus": "return_delta",
+              "previous_month": "2010-04",
+              "by": null
+            }
+          }
+        },
+        {
+          "action": "open_detail",
+          "source_step": 5,
+          "period": "current",
+          "expected": {
+            "status": "detail_open",
+            "context": {
+              "month": "2010-05",
+              "country": null,
+              "sku": "22423"
+            },
+            "reference": {
+              "kind": "detail",
+              "period": "current",
+              "line_type": "return"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I02",
+      "split": "independent",
+      "title": "直接找净额降幅最大的商品",
+      "dashboard": {
+        "month": "2010-07",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "商品的净额下降最多的是哪几项？按降幅列出来。",
+          "follow_up": false,
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-07",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "ranking",
+              "by": "sku"
+            },
+            "query_spec": {
+              "kind": "ranking",
+              "metric": "net_sales",
+              "focus": "net_delta",
+              "previous_month": "2010-06",
+              "by": "sku"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I03",
+      "split": "independent",
+      "title": "隐含环比的退货冲减增减",
+      "dashboard": {
+        "month": "2010-08",
+        "country": "United Kingdom",
+        "sku": "84078A"
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "这件商品的退货冲减额增减了多少？",
+          "follow_up": false,
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-08",
+              "country": "United Kingdom",
+              "sku": "84078A"
+            },
+            "reference": {
+              "kind": "comparison",
+              "metric": "return_deduction"
+            },
+            "query_spec": {
+              "kind": "comparison",
+              "metric": "return_deduction",
+              "focus": "return_delta",
+              "previous_month": "2010-07",
+              "by": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I04",
+      "split": "independent",
+      "title": "同范围内退货对净额的影响",
+      "dashboard": {
+        "month": "2010-08",
+        "country": "United Kingdom",
+        "sku": "84078A"
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "这款的退货变动给净额带来多少影响？",
+          "follow_up": false,
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-08",
+              "country": "United Kingdom",
+              "sku": "84078A"
+            },
+            "reference": {
+              "kind": "breakdown"
+            },
+            "query_spec": {
+              "kind": "breakdown",
+              "metric": "net_sales",
+              "focus": "return_impact",
+              "previous_month": "2010-07",
+              "by": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I05",
+      "split": "independent",
+      "title": "英国拆解到退货影响并清除国家",
+      "dashboard": {
+        "month": "2011-01",
+        "country": "United Kingdom",
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "open_dashboard",
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2011-01",
+              "country": "United Kingdom",
+              "sku": null
+            },
+            "reference": {
+              "kind": "dashboard"
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "本月的净额下滑差在什么地方？",
+          "follow_up": false,
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2011-01",
+              "country": "United Kingdom",
+              "sku": null
+            },
+            "reference": {
+              "kind": "breakdown"
+            },
+            "query_spec": {
+              "kind": "breakdown",
+              "metric": "net_sales",
+              "focus": "net_delta",
+              "previous_month": "2010-12",
+              "by": null
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "按商品排排净额降幅，哪些跌得最厉害？",
+          "follow_up": true,
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2011-01",
+              "country": "United Kingdom",
+              "sku": null
+            },
+            "reference": {
+              "kind": "ranking",
+              "by": "sku"
+            },
+            "query_spec": {
+              "kind": "ranking",
+              "metric": "net_sales",
+              "focus": "net_delta",
+              "previous_month": "2010-12",
+              "by": "sku"
+            }
+          }
+        },
+        {
+          "action": "select_sku",
+          "sku": "22423",
+          "expected": {
+            "status": "selection_applied",
+            "context": {
+              "month": "2011-01",
+              "country": "United Kingdom",
+              "sku": "22423"
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "这款退货变化对净额贡献了多少？",
+          "follow_up": true,
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2011-01",
+              "country": "United Kingdom",
+              "sku": "22423"
+            },
+            "reference": {
+              "kind": "breakdown"
+            },
+            "query_spec": {
+              "kind": "breakdown",
+              "metric": "net_sales",
+              "focus": "return_impact",
+              "previous_month": "2010-12",
+              "by": null
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "不限国家，其余条件照旧。",
+          "follow_up": true,
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2011-01",
+              "country": null,
+              "sku": "22423"
+            },
+            "reference": {
+              "kind": "breakdown"
+            },
+            "query_spec": {
+              "kind": "breakdown",
+              "metric": "net_sales",
+              "focus": "return_impact",
+              "previous_month": "2010-12",
+              "by": null
+            }
+          }
+        },
+        {
+          "action": "open_detail",
+          "source_step": 5,
+          "period": "previous",
+          "expected": {
+            "status": "detail_open",
+            "context": {
+              "month": "2011-01",
+              "country": "United Kingdom",
+              "sku": "22423"
+            },
+            "reference": {
+              "kind": "detail",
+              "period": "previous",
+              "line_type": "return"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I06",
+      "split": "independent",
+      "title": "只改国家并打开历史法国退货",
+      "dashboard": {
+        "month": "2011-01",
+        "country": "France",
+        "sku": "22423"
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "这款当月退货金额是多少？",
+          "follow_up": false,
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2011-01",
+              "country": "France",
+              "sku": "22423"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "return_deduction"
+            },
+            "query_spec": {
+              "kind": "metric",
+              "metric": "return_deduction",
+              "focus": "return_deduction",
+              "previous_month": null,
+              "by": null
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "仅限德国，其他照旧。",
+          "follow_up": true,
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2011-01",
+              "country": "Germany",
+              "sku": "22423"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "return_deduction"
+            },
+            "query_spec": {
+              "kind": "metric",
+              "metric": "return_deduction",
+              "focus": "return_deduction",
+              "previous_month": null,
+              "by": null
+            }
+          }
+        },
+        {
+          "action": "open_detail",
+          "source_step": 1,
+          "period": "current",
+          "expected": {
+            "status": "detail_open",
+            "context": {
+              "month": "2011-01",
+              "country": "France",
+              "sku": "22423"
+            },
+            "reference": {
+              "kind": "detail",
+              "period": "current",
+              "line_type": "return"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I07",
+      "split": "independent",
+      "title": "非相邻比较期需要确认",
+      "dashboard": {
+        "month": "2010-09",
+        "country": "France",
+        "sku": "85184D"
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "这款 2010 年 9 月的退货冲减额，和 2010 年 6 月比多了多少？",
+          "expected": {
+            "status": "clarify",
+            "context": {
+              "month": "2010-09",
+              "country": "France",
+              "sku": "85184D"
+            },
+            "clarification": {
+              "field": "month",
+              "message_contains": [
+                "2010-08"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I08",
+      "split": "independent",
+      "title": "榜单中未选商品先澄清再继续",
+      "dashboard": {
+        "month": "2010-08",
+        "country": null,
+        "sku": null
+      },
+      "steps": [
+        {
+          "action": "ask",
+          "text": "按商品看净额跌幅，哪些商品降得最多？",
+          "follow_up": false,
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-08",
+              "country": null,
+              "sku": null
+            },
+            "reference": {
+              "kind": "ranking",
+              "by": "sku"
+            },
+            "query_spec": {
+              "kind": "ranking",
+              "metric": "net_sales",
+              "focus": "net_delta",
+              "previous_month": "2010-07",
+              "by": "sku"
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "这件的退货金额是多少？",
+          "expected": {
+            "status": "clarify",
+            "context": {
+              "month": "2010-08",
+              "country": null,
+              "sku": null
+            },
+            "clarification": {
+              "field": "sku",
+              "message_contains": [
+                "SKU"
+              ]
+            }
+          }
+        },
+        {
+          "action": "select_sku",
+          "sku": "84078A",
+          "expected": {
+            "status": "selection_applied",
+            "context": {
+              "month": "2010-08",
+              "country": null,
+              "sku": "84078A"
+            }
+          }
+        },
+        {
+          "action": "ask",
+          "text": "继续查刚才那件的退货金额。",
+          "follow_up": true,
+          "expected": {
+            "status": "answer",
+            "context": {
+              "month": "2010-08",
+              "country": null,
+              "sku": "84078A"
+            },
+            "reference": {
+              "kind": "metric",
+              "metric": "return_deduction"
+            },
+            "query_spec": {
+              "kind": "metric",
+              "metric": "return_deduction",
+              "focus": "return_deduction",
+              "previous_month": null,
+              "by": null
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

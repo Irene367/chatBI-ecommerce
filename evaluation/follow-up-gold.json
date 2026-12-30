@@ -1,0 +1,404 @@
+{
+  "version": "07",
+  "warehouse_sha256": "5242292b79961ccdc86a57b95c4c3c01f71128f299f2cb94fcb99b3d0b3cb9f0",
+  "results": {
+    "I01.1": {
+      "previous_month": "2010-04",
+      "previous": {
+        "gross_sales": "648886.07",
+        "return_deduction": "10025.26",
+        "net_sales": "638860.81",
+        "sales_orders": 1435
+      },
+      "current": {
+        "gross_sales": "645627.64",
+        "return_deduction": "37294.14",
+        "net_sales": "608333.50",
+        "sales_orders": 1484
+      },
+      "gross_delta": "-3258.43",
+      "return_delta": "27268.88",
+      "return_impact": "-27268.88",
+      "net_delta": "-30527.31",
+      "orders_delta": 49
+    },
+    "I01.2": {
+      "previous_month": "2010-04",
+      "previous": {
+        "gross_sales": "648886.07",
+        "return_deduction": "10025.26",
+        "net_sales": "638860.81"
+      },
+      "current": {
+        "gross_sales": "645627.64",
+        "return_deduction": "37294.14",
+        "net_sales": "608333.50"
+      },
+      "gross_delta": "-3258.43",
+      "return_delta": "27268.88",
+      "return_impact": "-27268.88",
+      "net_delta": "-30527.31"
+    },
+    "I01.3": {
+      "by": "sku",
+      "rows": [
+        {
+          "key": "22423",
+          "previous": "14208.19",
+          "current": "6179.38",
+          "delta": "-8028.81"
+        },
+        {
+          "key": "84467",
+          "previous": "6084.51",
+          "current": "39.95",
+          "delta": "-6044.56"
+        },
+        {
+          "key": "79323W",
+          "previous": "821.05",
+          "current": "-4078.20",
+          "delta": "-4899.25"
+        },
+        {
+          "key": "79323P",
+          "previous": "1401.87",
+          "current": "-2332.00",
+          "delta": "-3733.87"
+        },
+        {
+          "key": "21181",
+          "previous": "3007.27",
+          "current": "4.72",
+          "delta": "-3002.55"
+        }
+      ]
+    },
+    "I01.5": {
+      "metric": "return_deduction",
+      "previous": "174.90",
+      "current": "592.50",
+      "delta": "417.60",
+      "has_percentage_base": true
+    },
+    "I01.6": {
+      "metric": "return_deduction",
+      "previous": "0.00",
+      "current": "49.20",
+      "delta": "49.20",
+      "has_percentage_base": false
+    },
+    "I01.7": {
+      "month": "2010-05",
+      "line_type": "return",
+      "row_count": 22,
+      "signed_total": "-592.50",
+      "display_total": "592.50",
+      "audit_sample": [
+        {
+          "invoice": "C508927",
+          "invoice_date": "2010-05-19",
+          "sku": "22423",
+          "country": "Germany",
+          "quantity": -1,
+          "unit_price": "10.95",
+          "amount": "-10.95",
+          "line_type": "return"
+        },
+        {
+          "invoice": "C508764",
+          "invoice_date": "2010-05-18",
+          "sku": "22423",
+          "country": "United Kingdom",
+          "quantity": -9,
+          "unit_price": "10.95",
+          "amount": "-98.55",
+          "line_type": "return"
+        },
+        {
+          "invoice": "C508853",
+          "invoice_date": "2010-05-18",
+          "sku": "22423",
+          "country": "United Kingdom",
+          "quantity": -1,
+          "unit_price": "12.75",
+          "amount": "-12.75",
+          "line_type": "return"
+        }
+      ]
+    },
+    "I02.1": {
+      "by": "sku",
+      "rows": [
+        {
+          "key": "15044A",
+          "previous": "9466.26",
+          "current": "292.75",
+          "delta": "-9173.51"
+        },
+        {
+          "key": "47566",
+          "previous": "6185.99",
+          "current": "1187.11",
+          "delta": "-4998.88"
+        },
+        {
+          "key": "20726",
+          "previous": "3917.31",
+          "current": "1382.24",
+          "delta": "-2535.07"
+        },
+        {
+          "key": "21621",
+          "previous": "5681.01",
+          "current": "3212.72",
+          "delta": "-2468.29"
+        },
+        {
+          "key": "22607",
+          "previous": "3202.44",
+          "current": "982.34",
+          "delta": "-2220.10"
+        }
+      ]
+    },
+    "I03.1": {
+      "metric": "return_deduction",
+      "previous": "3005.70",
+      "current": "79.90",
+      "delta": "-2925.80",
+      "has_percentage_base": true
+    },
+    "I04.1": {
+      "previous_month": "2010-07",
+      "previous": {
+        "gross_sales": "7685.70",
+        "return_deduction": "3005.70",
+        "net_sales": "4680.00"
+      },
+      "current": {
+        "gross_sales": "1314.85",
+        "return_deduction": "79.90",
+        "net_sales": "1234.95"
+      },
+      "gross_delta": "-6370.85",
+      "return_delta": "-2925.80",
+      "return_impact": "2925.80",
+      "net_delta": "-3445.05"
+    },
+    "I05.1": {
+      "previous_month": "2010-12",
+      "previous": {
+        "gross_sales": "707353.48",
+        "return_deduction": "14363.10",
+        "net_sales": "692990.38",
+        "sales_orders": 1440
+      },
+      "current": {
+        "gross_sales": "547149.36",
+        "return_deduction": "90129.53",
+        "net_sales": "457019.83",
+        "sales_orders": 967
+      },
+      "gross_delta": "-160204.12",
+      "return_delta": "75766.43",
+      "return_impact": "-75766.43",
+      "net_delta": "-235970.55",
+      "orders_delta": -473
+    },
+    "I05.2": {
+      "previous_month": "2010-12",
+      "previous": {
+        "gross_sales": "707353.48",
+        "return_deduction": "14363.10",
+        "net_sales": "692990.38"
+      },
+      "current": {
+        "gross_sales": "547149.36",
+        "return_deduction": "90129.53",
+        "net_sales": "457019.83"
+      },
+      "gross_delta": "-160204.12",
+      "return_delta": "75766.43",
+      "return_impact": "-75766.43",
+      "net_delta": "-235970.55"
+    },
+    "I05.3": {
+      "by": "sku",
+      "rows": [
+        {
+          "key": "22423",
+          "previous": "25362.11",
+          "current": "7524.80",
+          "delta": "-17837.31"
+        },
+        {
+          "key": "84029E",
+          "previous": "9246.73",
+          "current": "140.64",
+          "delta": "-9106.09"
+        },
+        {
+          "key": "22086",
+          "previous": "9169.75",
+          "current": "143.32",
+          "delta": "-9026.43"
+        },
+        {
+          "key": "22114",
+          "previous": "7937.26",
+          "current": "22.40",
+          "delta": "-7914.86"
+        },
+        {
+          "key": "21479",
+          "previous": "8213.73",
+          "current": "741.33",
+          "delta": "-7472.40"
+        }
+      ]
+    },
+    "I05.5": {
+      "previous_month": "2010-12",
+      "previous": {
+        "gross_sales": "26104.76",
+        "return_deduction": "742.65",
+        "net_sales": "25362.11"
+      },
+      "current": {
+        "gross_sales": "8429.60",
+        "return_deduction": "904.80",
+        "net_sales": "7524.80"
+      },
+      "gross_delta": "-17675.16",
+      "return_delta": "162.15",
+      "return_impact": "-162.15",
+      "net_delta": "-17837.31"
+    },
+    "I05.6": {
+      "previous_month": "2010-12",
+      "previous": {
+        "gross_sales": "27869.96",
+        "return_deduction": "972.60",
+        "net_sales": "26897.36"
+      },
+      "current": {
+        "gross_sales": "12800.60",
+        "return_deduction": "1058.10",
+        "net_sales": "11742.50"
+      },
+      "gross_delta": "-15069.36",
+      "return_delta": "85.50",
+      "return_impact": "-85.50",
+      "net_delta": "-15154.86"
+    },
+    "I05.7": {
+      "month": "2010-12",
+      "line_type": "return",
+      "row_count": 12,
+      "signed_total": "-742.65",
+      "display_total": "742.65",
+      "audit_sample": [
+        {
+          "invoice": "C539598",
+          "invoice_date": "2010-12-20",
+          "sku": "22423",
+          "country": "United Kingdom",
+          "quantity": -12,
+          "unit_price": "10.95",
+          "amount": "-131.40",
+          "line_type": "return"
+        },
+        {
+          "invoice": "C539253",
+          "invoice_date": "2010-12-16",
+          "sku": "22423",
+          "country": "United Kingdom",
+          "quantity": -10,
+          "unit_price": "10.95",
+          "amount": "-109.50",
+          "line_type": "return"
+        },
+        {
+          "invoice": "C539071",
+          "invoice_date": "2010-12-15",
+          "sku": "22423",
+          "country": "United Kingdom",
+          "quantity": -1,
+          "unit_price": "12.75",
+          "amount": "-12.75",
+          "line_type": "return"
+        }
+      ]
+    },
+    "I06.1": {
+      "metric": "return_deduction",
+      "value": "43.80",
+      "row_count": 5
+    },
+    "I06.2": {
+      "metric": "return_deduction",
+      "value": "109.50",
+      "row_count": 11
+    },
+    "I06.3": {
+      "month": "2011-01",
+      "line_type": "return",
+      "row_count": 1,
+      "signed_total": "-43.80",
+      "display_total": "43.80",
+      "audit_sample": [
+        {
+          "invoice": "C541688",
+          "invoice_date": "2011-01-20",
+          "sku": "22423",
+          "country": "France",
+          "quantity": -4,
+          "unit_price": "10.95",
+          "amount": "-43.80",
+          "line_type": "return"
+        }
+      ]
+    },
+    "I08.1": {
+      "by": "sku",
+      "rows": [
+        {
+          "key": "22423",
+          "previous": "17386.43",
+          "current": "13016.13",
+          "delta": "-4370.30"
+        },
+        {
+          "key": "84078A",
+          "previous": "4759.90",
+          "current": "1195.00",
+          "delta": "-3564.90"
+        },
+        {
+          "key": "85099B",
+          "previous": "6680.20",
+          "current": "3786.01",
+          "delta": "-2894.19"
+        },
+        {
+          "key": "37503",
+          "previous": "2898.83",
+          "current": "11.55",
+          "delta": "-2887.28"
+        },
+        {
+          "key": "15036",
+          "previous": "2737.48",
+          "current": "279.12",
+          "delta": "-2458.36"
+        }
+      ]
+    },
+    "I08.4": {
+      "metric": "return_deduction",
+      "value": "119.85",
+      "row_count": 13
+    }
+  }
+}

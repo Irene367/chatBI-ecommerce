@@ -1,0 +1,6021 @@
+{
+  "spec": "06",
+  "scope": {
+    "dev": 18,
+    "holdout": 7,
+    "excluded": [
+      "M04",
+      "M07",
+      "M08",
+      "C05",
+      "C07"
+    ]
+  },
+  "model_weights_sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+  "runtime": "llama.cpp b13793",
+  "validation": {
+    "python_tests_passed": 48
+  },
+  "runs": {
+    "rule": {
+      "dev": {
+        "version": "06",
+        "split": "dev",
+        "jobs": 2,
+        "metadata": {
+          "source": "rule"
+        },
+        "summary": {
+          "cases": {
+            "passed": 15,
+            "total": 18
+          },
+          "steps": {
+            "passed": 23,
+            "total": 26
+          },
+          "checks": {
+            "status": {
+              "passed": 24,
+              "total": 26
+            },
+            "scope": {
+              "passed": 26,
+              "total": 26
+            },
+            "ui_status": {
+              "passed": 22,
+              "total": 24
+            },
+            "query_spec": {
+              "passed": 19,
+              "total": 20
+            },
+            "sql_executed": {
+              "passed": 20,
+              "total": 20
+            },
+            "ui_spec": {
+              "passed": 19,
+              "total": 20
+            },
+            "ui_scope": {
+              "passed": 20,
+              "total": 20
+            },
+            "result": {
+              "passed": 19,
+              "total": 20
+            },
+            "ui_money": {
+              "passed": 19,
+              "total": 20
+            },
+            "history": {
+              "passed": 26,
+              "total": 26
+            },
+            "no_query": {
+              "passed": 5,
+              "total": 6
+            },
+            "ui_direction": {
+              "passed": 1,
+              "total": 1
+            },
+            "clarification": {
+              "passed": 2,
+              "total": 4
+            },
+            "ui_candidates": {
+              "passed": 0,
+              "total": 1
+            }
+          }
+        },
+        "rows": [
+          {
+            "id": "M01.1",
+            "case": "M01",
+            "split": "dev",
+            "action": "ask",
+            "question": "本月净销售额是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "net_sales",
+                "focus": "net_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "527144.16"
+              }
+            },
+            "elapsed_ms": 378,
+            "passed": true
+          },
+          {
+            "id": "M02.1",
+            "case": "M02",
+            "split": "dev",
+            "action": "ask",
+            "question": "2010 年 1 月退货前的商品销售额是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": false,
+              "sql_executed": true,
+              "ui_spec": false,
+              "ui_scope": true,
+              "result": false,
+              "ui_money": false,
+              "history": true
+            },
+            "differences": {
+              "query_spec": {
+                "expected": {
+                  "version": 1,
+                  "kind": "metric",
+                  "metric": "gross_sales",
+                  "focus": "gross_sales",
+                  "context": {
+                    "month": "2010-01",
+                    "country": null,
+                    "sku": null
+                  },
+                  "previous_month": null,
+                  "by": null,
+                  "currency": "GBP"
+                },
+                "actual": {
+                  "version": 1,
+                  "kind": "metric",
+                  "metric": "return_deduction",
+                  "focus": "return_deduction",
+                  "context": {
+                    "month": "2010-01",
+                    "country": null,
+                    "sku": null
+                  },
+                  "previous_month": null,
+                  "by": null,
+                  "currency": "GBP"
+                }
+              },
+              "ui_spec": {
+                "expected": {
+                  "version": 1,
+                  "kind": "metric",
+                  "metric": "gross_sales",
+                  "focus": "gross_sales",
+                  "context": {
+                    "month": "2010-01",
+                    "country": null,
+                    "sku": null
+                  },
+                  "previous_month": null,
+                  "by": null,
+                  "currency": "GBP"
+                },
+                "actual": {
+                  "version": 1,
+                  "kind": "metric",
+                  "metric": "return_deduction",
+                  "focus": "return_deduction",
+                  "context": {
+                    "month": "2010-01",
+                    "country": null,
+                    "sku": null
+                  },
+                  "previous_month": null,
+                  "by": null,
+                  "currency": "GBP"
+                }
+              },
+              "result": {
+                "expected": {
+                  "metric": "gross_sales",
+                  "value": "613824.59"
+                },
+                "actual": {
+                  "metric": "return_deduction",
+                  "value": "7465.63"
+                }
+              },
+              "ui_money": {
+                "expected": "£613,824.59",
+                "actual": "£7,465.63"
+              }
+            },
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-01",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "return_deduction",
+                "focus": "return_deduction",
+                "context": {
+                  "month": "2010-01",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "7465.63"
+              }
+            },
+            "elapsed_ms": 499,
+            "passed": false
+          },
+          {
+            "id": "M03.1",
+            "case": "M03",
+            "split": "dev",
+            "action": "ask",
+            "question": "2010 年 2 月的退货冲减额是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "return_deduction",
+                "focus": "return_deduction",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "12584.39"
+              }
+            },
+            "elapsed_ms": 455,
+            "passed": true
+          },
+          {
+            "id": "M05.1",
+            "case": "M05",
+            "split": "dev",
+            "action": "ask",
+            "question": "只看法国，2 月毛销售额多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "France",
+                "sku": null
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "gross_sales",
+                "focus": "gross_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": "France",
+                  "sku": null
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "8073.16"
+              }
+            },
+            "elapsed_ms": 402,
+            "passed": true
+          },
+          {
+            "id": "M06.1",
+            "case": "M06",
+            "split": "dev",
+            "action": "ask",
+            "question": "2 月只看 SKU 85123A，净销售额是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "net_sales",
+                "focus": "net_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "7975.17"
+              }
+            },
+            "elapsed_ms": 393,
+            "passed": true
+          },
+          {
+            "id": "C01.1",
+            "case": "C01",
+            "split": "dev",
+            "action": "ask",
+            "question": "2 月净销售额比 1 月少了多少？拆一下毛销售额和退货的影响。",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "breakdown",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "primary": {
+                  "field": "net_delta",
+                  "amount": "-79214.80",
+                  "summary": "净销售额较上月减少 £79,214.80。"
+                },
+                "previous": {
+                  "gross_sales": "613824.59",
+                  "return_deduction": "7465.63",
+                  "net_sales": "606358.96",
+                  "has_records": true
+                },
+                "current": {
+                  "gross_sales": "539728.55",
+                  "return_deduction": "12584.39",
+                  "net_sales": "527144.16",
+                  "has_records": true
+                }
+              }
+            },
+            "elapsed_ms": 275,
+            "passed": true
+          },
+          {
+            "id": "C02.1",
+            "case": "C02",
+            "split": "dev",
+            "action": "ask",
+            "question": "2 月退货比 1 月多了多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "comparison",
+                "metric": "return_deduction",
+                "focus": "return_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "primary": {
+                  "field": "return_delta",
+                  "amount": "5118.76",
+                  "summary": "退货冲减额较上月增加 £5,118.76。"
+                },
+                "previous": {
+                  "gross_sales": "613824.59",
+                  "return_deduction": "7465.63",
+                  "net_sales": "606358.96",
+                  "has_records": true
+                },
+                "current": {
+                  "gross_sales": "539728.55",
+                  "return_deduction": "12584.39",
+                  "net_sales": "527144.16",
+                  "has_records": true
+                }
+              }
+            },
+            "elapsed_ms": 342,
+            "passed": true
+          },
+          {
+            "id": "C03.1",
+            "case": "C03",
+            "split": "dev",
+            "action": "ask",
+            "question": "相比 1 月，2 月退货变化对净销售额的影响是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "breakdown",
+                "metric": "net_sales",
+                "focus": "return_impact",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "primary": {
+                  "field": "return_impact",
+                  "amount": "-5118.76",
+                  "summary": "退货冲减额增加 £5,118.76，对净销售额的影响为 −£5,118.76。"
+                },
+                "previous": {
+                  "gross_sales": "613824.59",
+                  "return_deduction": "7465.63",
+                  "net_sales": "606358.96",
+                  "has_records": true
+                },
+                "current": {
+                  "gross_sales": "539728.55",
+                  "return_deduction": "12584.39",
+                  "net_sales": "527144.16",
+                  "has_records": true
+                }
+              }
+            },
+            "elapsed_ms": 393,
+            "passed": true
+          },
+          {
+            "id": "C04.1",
+            "case": "C04",
+            "split": "dev",
+            "action": "ask",
+            "question": "2 月哪些商品拖累净销售额最多？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "ui_money": true,
+              "result": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "ranking",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": "sku",
+                "currency": "GBP"
+              },
+              "result": {
+                "rows": [
+                  {
+                    "rank": 1,
+                    "key": "20748",
+                    "name": "KENSINGTON COFFEE SET",
+                    "previous": "10248.60",
+                    "current": "762.91",
+                    "delta": "-9485.69",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 2,
+                    "key": "85123A",
+                    "name": "WHITE HANGING HEART T-LIGHT HOLDER",
+                    "previous": "14643.79",
+                    "current": "7975.17",
+                    "delta": "-6668.62",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 3,
+                    "key": "20679",
+                    "name": "EDWARDIAN PARASOL RED",
+                    "previous": "4607.39",
+                    "current": "698.88",
+                    "delta": "-3908.51",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 4,
+                    "key": "15056BL",
+                    "name": "EDWARDIAN PARASOL BLACK",
+                    "previous": "4490.53",
+                    "current": "1776.87",
+                    "delta": "-2713.66",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 5,
+                    "key": "47502",
+                    "name": "POLKADOT CUTLERY 24 PCS IN TRAY",
+                    "previous": "2741.53",
+                    "current": "150.49",
+                    "delta": "-2591.04",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  }
+                ]
+              }
+            },
+            "elapsed_ms": 326,
+            "passed": true
+          },
+          {
+            "id": "F01.1",
+            "case": "F01",
+            "split": "dev",
+            "action": "ask",
+            "question": "本月毛销售额多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "France",
+                "sku": null
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "gross_sales",
+                "focus": "gross_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": "France",
+                  "sku": null
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "8073.16"
+              }
+            },
+            "elapsed_ms": 270,
+            "passed": true
+          },
+          {
+            "id": "F01.2",
+            "case": "F01",
+            "split": "dev",
+            "action": "ask",
+            "question": "其中退货冲减多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "France",
+                "sku": null
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "return_deduction",
+                "focus": "return_deduction",
+                "context": {
+                  "month": "2010-02",
+                  "country": "France",
+                  "sku": null
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "43.15"
+              }
+            },
+            "elapsed_ms": 216,
+            "passed": true
+          },
+          {
+            "id": "F02.1",
+            "case": "F02",
+            "split": "dev",
+            "action": "ask",
+            "question": "哪些商品拖累最大？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "ui_money": true,
+              "result": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "ranking",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": "sku",
+                "currency": "GBP"
+              },
+              "result": {
+                "rows": [
+                  {
+                    "rank": 1,
+                    "key": "20748",
+                    "name": "KENSINGTON COFFEE SET",
+                    "previous": "10248.60",
+                    "current": "762.91",
+                    "delta": "-9485.69",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 2,
+                    "key": "85123A",
+                    "name": "WHITE HANGING HEART T-LIGHT HOLDER",
+                    "previous": "14643.79",
+                    "current": "7975.17",
+                    "delta": "-6668.62",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 3,
+                    "key": "20679",
+                    "name": "EDWARDIAN PARASOL RED",
+                    "previous": "4607.39",
+                    "current": "698.88",
+                    "delta": "-3908.51",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 4,
+                    "key": "15056BL",
+                    "name": "EDWARDIAN PARASOL BLACK",
+                    "previous": "4490.53",
+                    "current": "1776.87",
+                    "delta": "-2713.66",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 5,
+                    "key": "47502",
+                    "name": "POLKADOT CUTLERY 24 PCS IN TRAY",
+                    "previous": "2741.53",
+                    "current": "150.49",
+                    "delta": "-2591.04",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  }
+                ]
+              }
+            },
+            "elapsed_ms": 420,
+            "passed": true
+          },
+          {
+            "id": "F02.2",
+            "case": "F02",
+            "split": "dev",
+            "action": "select_sku",
+            "question": null,
+            "checks": {
+              "status": true,
+              "scope": true,
+              "no_query": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "selection_applied",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              }
+            },
+            "elapsed_ms": 100,
+            "passed": true
+          },
+          {
+            "id": "F02.3",
+            "case": "F02",
+            "split": "dev",
+            "action": "ask",
+            "question": "其中退货变化拖累了多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "ui_direction": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "breakdown",
+                "metric": "net_sales",
+                "focus": "return_impact",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": "85123A"
+                },
+                "previous_month": "2010-01",
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "primary": {
+                  "field": "return_impact",
+                  "amount": "7.50",
+                  "summary": "退货冲减额减少，对净销售额的影响为 +£7.50，抵消了部分下滑。"
+                },
+                "previous": {
+                  "gross_sales": "14706.69",
+                  "return_deduction": "62.90",
+                  "net_sales": "14643.79",
+                  "has_records": true
+                },
+                "current": {
+                  "gross_sales": "8030.57",
+                  "return_deduction": "55.40",
+                  "net_sales": "7975.17",
+                  "has_records": true
+                }
+              }
+            },
+            "elapsed_ms": 229,
+            "passed": true
+          },
+          {
+            "id": "F03.1",
+            "case": "F03",
+            "split": "dev",
+            "action": "ask",
+            "question": "这款本月净销售额多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "net_sales",
+                "focus": "net_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "7975.17"
+              }
+            },
+            "elapsed_ms": 253,
+            "passed": true
+          },
+          {
+            "id": "F03.2",
+            "case": "F03",
+            "split": "dev",
+            "action": "ask",
+            "question": "只看英国呢？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "net_sales",
+                "focus": "net_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "7280.07"
+              }
+            },
+            "elapsed_ms": 255,
+            "passed": true
+          },
+          {
+            "id": "F04.1",
+            "case": "F04",
+            "split": "dev",
+            "action": "ask",
+            "question": "这款本月毛销售额是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "gross_sales",
+                "focus": "gross_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "7317.77"
+              }
+            },
+            "elapsed_ms": 239,
+            "passed": true
+          },
+          {
+            "id": "F04.2",
+            "case": "F04",
+            "split": "dev",
+            "action": "ask",
+            "question": "换成 2010 年 1 月呢？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-01",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "gross_sales",
+                "focus": "gross_sales",
+                "context": {
+                  "month": "2010-01",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "12678.44"
+              }
+            },
+            "elapsed_ms": 266,
+            "passed": true
+          },
+          {
+            "id": "F05.1",
+            "case": "F05",
+            "split": "dev",
+            "action": "ask",
+            "question": "这款商品 2 月退货冲减额多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "return_deduction",
+                "focus": "return_deduction",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "37.70"
+              }
+            },
+            "elapsed_ms": 264,
+            "passed": true
+          },
+          {
+            "id": "F05.2",
+            "case": "F05",
+            "split": "dev",
+            "action": "remove_filter",
+            "question": null,
+            "checks": {
+              "status": true,
+              "scope": true,
+              "no_query": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "selection_applied",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              }
+            },
+            "elapsed_ms": 68,
+            "passed": true
+          },
+          {
+            "id": "F05.3",
+            "case": "F05",
+            "split": "dev",
+            "action": "ask",
+            "question": "重新查一下这款的退货金额。",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "return_deduction",
+                "focus": "return_deduction",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "55.40"
+              }
+            },
+            "elapsed_ms": 303,
+            "passed": true
+          },
+          {
+            "id": "B01.1",
+            "case": "B01",
+            "split": "dev",
+            "action": "ask",
+            "question": "2 月哪些商品拖累最大？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "ui_money": true,
+              "result": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "ranking",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": "sku",
+                "currency": "GBP"
+              },
+              "result": {
+                "rows": [
+                  {
+                    "rank": 1,
+                    "key": "20748",
+                    "name": "KENSINGTON COFFEE SET",
+                    "previous": "10248.60",
+                    "current": "762.91",
+                    "delta": "-9485.69",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 2,
+                    "key": "85123A",
+                    "name": "WHITE HANGING HEART T-LIGHT HOLDER",
+                    "previous": "14643.79",
+                    "current": "7975.17",
+                    "delta": "-6668.62",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 3,
+                    "key": "20679",
+                    "name": "EDWARDIAN PARASOL RED",
+                    "previous": "4607.39",
+                    "current": "698.88",
+                    "delta": "-3908.51",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 4,
+                    "key": "15056BL",
+                    "name": "EDWARDIAN PARASOL BLACK",
+                    "previous": "4490.53",
+                    "current": "1776.87",
+                    "delta": "-2713.66",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 5,
+                    "key": "47502",
+                    "name": "POLKADOT CUTLERY 24 PCS IN TRAY",
+                    "previous": "2741.53",
+                    "current": "150.49",
+                    "delta": "-2591.04",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  }
+                ]
+              }
+            },
+            "elapsed_ms": 453,
+            "passed": true
+          },
+          {
+            "id": "B01.2",
+            "case": "B01",
+            "split": "dev",
+            "action": "ask",
+            "question": "这款的退货冲减额是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "no_query": true,
+              "clarification": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "clarify",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "rule",
+              "message": "请从排行选择商品，或输入唯一 SKU。",
+              "result": {}
+            },
+            "elapsed_ms": 103,
+            "passed": true
+          },
+          {
+            "id": "B02.1",
+            "case": "B02",
+            "split": "dev",
+            "action": "ask",
+            "question": "BATHROOM METAL SIGN 本月净销售额多少？",
+            "checks": {
+              "status": false,
+              "scope": true,
+              "ui_status": false,
+              "no_query": false,
+              "clarification": false,
+              "ui_candidates": false,
+              "history": true
+            },
+            "differences": {
+              "status": {
+                "expected": "clarify",
+                "actual": "answer"
+              },
+              "ui_status": {
+                "expected": "clarify",
+                "actual": "answer"
+              },
+              "no_query": {
+                "expected": false,
+                "actual": true
+              },
+              "clarification": {
+                "expected": [
+                  "21171",
+                  "82580"
+                ],
+                "actual": null
+              },
+              "ui_candidates": {
+                "expected": true,
+                "actual": false
+              }
+            },
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "net_sales",
+                "focus": "net_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "527144.16"
+              }
+            },
+            "elapsed_ms": 296,
+            "passed": false
+          },
+          {
+            "id": "B03.1",
+            "case": "B03",
+            "split": "dev",
+            "action": "ask",
+            "question": "2011 年 12 月净额比 11 月少多少？",
+            "checks": {
+              "status": false,
+              "scope": true,
+              "ui_status": false,
+              "no_query": true,
+              "clarification": false,
+              "history": true
+            },
+            "differences": {
+              "status": {
+                "expected": "out_of_range",
+                "actual": "clarify"
+              },
+              "ui_status": {
+                "expected": "out_of_range",
+                "actual": "clarify"
+              },
+              "clarification": {
+                "expected": true,
+                "actual": false
+              }
+            },
+            "actual": {
+              "status": "clarify",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "rule",
+              "message": "你想查看净销售额、毛销售额、退货冲减额，还是退货对净额的影响？",
+              "result": {}
+            },
+            "elapsed_ms": 245,
+            "passed": false
+          },
+          {
+            "id": "B04.1",
+            "case": "B04",
+            "split": "dev",
+            "action": "ask",
+            "question": "最近一笔退货对应原订单是哪笔？退款到账了吗？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "no_query": true,
+              "clarification": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "unsupported",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "rule",
+              "message": "当前可比较相邻月份的销售和退货发票金额。退款到账及退货原单关联缺少数据。",
+              "result": {}
+            },
+            "elapsed_ms": 167,
+            "passed": true
+          }
+        ]
+      },
+      "holdout": {
+        "version": "06",
+        "split": "holdout",
+        "jobs": 2,
+        "metadata": {
+          "source": "rule"
+        },
+        "summary": {
+          "cases": {
+            "passed": 7,
+            "total": 7
+          },
+          "steps": {
+            "passed": 18,
+            "total": 18
+          },
+          "checks": {
+            "status": {
+              "passed": 18,
+              "total": 18
+            },
+            "scope": {
+              "passed": 18,
+              "total": 18
+            },
+            "ui_status": {
+              "passed": 13,
+              "total": 13
+            },
+            "query_spec": {
+              "passed": 13,
+              "total": 13
+            },
+            "sql_executed": {
+              "passed": 13,
+              "total": 13
+            },
+            "ui_spec": {
+              "passed": 13,
+              "total": 13
+            },
+            "ui_scope": {
+              "passed": 13,
+              "total": 13
+            },
+            "empty_period": {
+              "passed": 1,
+              "total": 1
+            },
+            "result": {
+              "passed": 17,
+              "total": 17
+            },
+            "ui_money": {
+              "passed": 17,
+              "total": 17
+            },
+            "history": {
+              "passed": 17,
+              "total": 17
+            },
+            "ui_empty_ranking": {
+              "passed": 1,
+              "total": 1
+            },
+            "audit_sample": {
+              "passed": 3,
+              "total": 3
+            },
+            "reconciled": {
+              "passed": 3,
+              "total": 3
+            },
+            "ui_rows": {
+              "passed": 3,
+              "total": 3
+            },
+            "no_query": {
+              "passed": 1,
+              "total": 1
+            }
+          }
+        },
+        "rows": [
+          {
+            "id": "C06.1",
+            "case": "C06",
+            "split": "holdout",
+            "action": "ask",
+            "question": "只看 SKU 82482，2 月净销售额比 1 月差多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "empty_period": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "82482"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "breakdown",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "82482"
+                },
+                "previous_month": "2010-01",
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "primary": {
+                  "field": "net_delta",
+                  "amount": "-1729.33",
+                  "summary": "净销售额较上月减少 £1,729.33。"
+                },
+                "previous": {
+                  "gross_sales": "1729.33",
+                  "return_deduction": "0.00",
+                  "net_sales": "1729.33",
+                  "has_records": true
+                },
+                "current": {
+                  "gross_sales": "0.00",
+                  "return_deduction": "0.00",
+                  "net_sales": "0.00",
+                  "has_records": false
+                }
+              }
+            },
+            "elapsed_ms": 393,
+            "passed": true
+          },
+          {
+            "id": "C08.1",
+            "case": "C08",
+            "split": "holdout",
+            "action": "ask",
+            "question": "只在这个筛选里按商品拆一下，哪些商品拖累了净销售额？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "ui_money": true,
+              "ui_empty_ranking": true,
+              "result": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "22499"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "ranking",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "22499"
+                },
+                "previous_month": "2010-01",
+                "by": "sku",
+                "currency": "GBP"
+              },
+              "result": {
+                "rows": [],
+                "message": "当前筛选下没有净销售额下降的商品。"
+              }
+            },
+            "elapsed_ms": 275,
+            "passed": true
+          },
+          {
+            "id": "F06.1",
+            "case": "F06",
+            "split": "holdout",
+            "action": "ask",
+            "question": "这款净销售额多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "net_sales",
+                "focus": "net_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "7280.07"
+              }
+            },
+            "elapsed_ms": 272,
+            "passed": true
+          },
+          {
+            "id": "F06.2",
+            "case": "F06",
+            "split": "holdout",
+            "action": "ask",
+            "question": "换成毛销售额呢？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "gross_sales",
+                "focus": "gross_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "7317.77"
+              }
+            },
+            "elapsed_ms": 203,
+            "passed": true
+          },
+          {
+            "id": "F06.3",
+            "case": "F06",
+            "split": "holdout",
+            "action": "ask",
+            "question": "改看荷兰，其他保持不变。",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "Netherlands",
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "gross_sales",
+                "focus": "gross_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": "Netherlands",
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "489.60"
+              }
+            },
+            "elapsed_ms": 171,
+            "passed": true
+          },
+          {
+            "id": "F07.1",
+            "case": "F07",
+            "split": "holdout",
+            "action": "ask",
+            "question": "退货比上月变化了多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "comparison",
+                "metric": "return_deduction",
+                "focus": "return_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": "2010-01",
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "primary": {
+                  "field": "return_delta",
+                  "amount": "-25.20",
+                  "summary": "退货冲减额较上月减少 £25.20。"
+                },
+                "previous": {
+                  "gross_sales": "12678.44",
+                  "return_deduction": "62.90",
+                  "net_sales": "12615.54",
+                  "has_records": true
+                },
+                "current": {
+                  "gross_sales": "7317.77",
+                  "return_deduction": "37.70",
+                  "net_sales": "7280.07",
+                  "has_records": true
+                }
+              }
+            },
+            "elapsed_ms": 268,
+            "passed": true
+          },
+          {
+            "id": "F07.2",
+            "case": "F07",
+            "split": "holdout",
+            "action": "ask",
+            "question": "换到 2010 年 3 月，不限国家。这款退货冲减了多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-03",
+                "country": null,
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "return_deduction",
+                "focus": "return_deduction",
+                "context": {
+                  "month": "2010-03",
+                  "country": null,
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "100.60"
+              }
+            },
+            "elapsed_ms": 165,
+            "passed": true
+          },
+          {
+            "id": "F07.3",
+            "case": "F07",
+            "split": "holdout",
+            "action": "open_detail",
+            "question": null,
+            "checks": {
+              "status": true,
+              "scope": true,
+              "result": true,
+              "audit_sample": true,
+              "reconciled": true,
+              "ui_money": true,
+              "ui_rows": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "detail_open",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "month": "2010-02",
+              "row_count": 7,
+              "display_total": "37.70",
+              "reconciled": true
+            },
+            "elapsed_ms": 239,
+            "passed": true
+          },
+          {
+            "id": "F07.4",
+            "case": "F07",
+            "split": "holdout",
+            "action": "open_detail",
+            "question": null,
+            "checks": {
+              "status": true,
+              "scope": true,
+              "result": true,
+              "audit_sample": true,
+              "reconciled": true,
+              "ui_money": true,
+              "ui_rows": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "detail_open",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "month": "2010-01",
+              "row_count": 10,
+              "display_total": "62.90",
+              "reconciled": true
+            },
+            "elapsed_ms": 127,
+            "passed": true
+          },
+          {
+            "id": "F08.1",
+            "case": "F08",
+            "split": "holdout",
+            "action": "open_dashboard",
+            "question": null,
+            "checks": {
+              "status": true,
+              "scope": true,
+              "result": true,
+              "ui_money": true
+            },
+            "differences": {},
+            "elapsed_ms": 43,
+            "passed": true
+          },
+          {
+            "id": "F08.2",
+            "case": "F08",
+            "split": "holdout",
+            "action": "ask",
+            "question": "这次下滑主要来自哪里？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "breakdown",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "primary": {
+                  "field": "net_delta",
+                  "amount": "-79214.80",
+                  "summary": "净销售额较上月减少 £79,214.80。"
+                },
+                "previous": {
+                  "gross_sales": "613824.59",
+                  "return_deduction": "7465.63",
+                  "net_sales": "606358.96",
+                  "has_records": true
+                },
+                "current": {
+                  "gross_sales": "539728.55",
+                  "return_deduction": "12584.39",
+                  "net_sales": "527144.16",
+                  "has_records": true
+                }
+              }
+            },
+            "elapsed_ms": 241,
+            "passed": true
+          },
+          {
+            "id": "F08.3",
+            "case": "F08",
+            "split": "holdout",
+            "action": "ask",
+            "question": "哪些商品拖累最大？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "ui_money": true,
+              "result": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "ranking",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": "sku",
+                "currency": "GBP"
+              },
+              "result": {
+                "rows": [
+                  {
+                    "rank": 1,
+                    "key": "20748",
+                    "name": "KENSINGTON COFFEE SET",
+                    "previous": "10248.60",
+                    "current": "762.91",
+                    "delta": "-9485.69",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 2,
+                    "key": "85123A",
+                    "name": "WHITE HANGING HEART T-LIGHT HOLDER",
+                    "previous": "14643.79",
+                    "current": "7975.17",
+                    "delta": "-6668.62",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 3,
+                    "key": "20679",
+                    "name": "EDWARDIAN PARASOL RED",
+                    "previous": "4607.39",
+                    "current": "698.88",
+                    "delta": "-3908.51",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 4,
+                    "key": "15056BL",
+                    "name": "EDWARDIAN PARASOL BLACK",
+                    "previous": "4490.53",
+                    "current": "1776.87",
+                    "delta": "-2713.66",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 5,
+                    "key": "47502",
+                    "name": "POLKADOT CUTLERY 24 PCS IN TRAY",
+                    "previous": "2741.53",
+                    "current": "150.49",
+                    "delta": "-2591.04",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  }
+                ]
+              }
+            },
+            "elapsed_ms": 208,
+            "passed": true
+          },
+          {
+            "id": "F08.4",
+            "case": "F08",
+            "split": "holdout",
+            "action": "select_sku",
+            "question": null,
+            "checks": {
+              "status": true,
+              "scope": true,
+              "no_query": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "selection_applied",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              }
+            },
+            "elapsed_ms": 177,
+            "passed": true
+          },
+          {
+            "id": "F08.5",
+            "case": "F08",
+            "split": "holdout",
+            "action": "ask",
+            "question": "其中退货冲减多了多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "comparison",
+                "metric": "return_deduction",
+                "focus": "return_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": "85123A"
+                },
+                "previous_month": "2010-01",
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "primary": {
+                  "field": "return_delta",
+                  "amount": "-7.50",
+                  "summary": "退货冲减额较上月减少 £7.50。"
+                },
+                "previous": {
+                  "gross_sales": "14706.69",
+                  "return_deduction": "62.90",
+                  "net_sales": "14643.79",
+                  "has_records": true
+                },
+                "current": {
+                  "gross_sales": "8030.57",
+                  "return_deduction": "55.40",
+                  "net_sales": "7975.17",
+                  "has_records": true
+                }
+              }
+            },
+            "elapsed_ms": 193,
+            "passed": true
+          },
+          {
+            "id": "F08.6",
+            "case": "F08",
+            "split": "holdout",
+            "action": "ask",
+            "question": "只看英国呢？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "comparison",
+                "metric": "return_deduction",
+                "focus": "return_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": "2010-01",
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "primary": {
+                  "field": "return_delta",
+                  "amount": "-25.20",
+                  "summary": "退货冲减额较上月减少 £25.20。"
+                },
+                "previous": {
+                  "gross_sales": "12678.44",
+                  "return_deduction": "62.90",
+                  "net_sales": "12615.54",
+                  "has_records": true
+                },
+                "current": {
+                  "gross_sales": "7317.77",
+                  "return_deduction": "37.70",
+                  "net_sales": "7280.07",
+                  "has_records": true
+                }
+              }
+            },
+            "elapsed_ms": 170,
+            "passed": true
+          },
+          {
+            "id": "F08.7",
+            "case": "F08",
+            "split": "holdout",
+            "action": "open_detail",
+            "question": null,
+            "checks": {
+              "status": true,
+              "scope": true,
+              "result": true,
+              "audit_sample": true,
+              "reconciled": true,
+              "ui_money": true,
+              "ui_rows": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "detail_open",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "month": "2010-02",
+              "row_count": 7,
+              "display_total": "37.70",
+              "reconciled": true
+            },
+            "elapsed_ms": 176,
+            "passed": true
+          },
+          {
+            "id": "B05.1",
+            "case": "B05",
+            "split": "holdout",
+            "action": "ask",
+            "question": "这些条件下 2 月的退货冲减额是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "no_data",
+              "context": {
+                "month": "2010-02",
+                "country": "France",
+                "sku": "85123A"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "return_deduction",
+                "focus": "return_deduction",
+                "context": {
+                  "month": "2010-02",
+                  "country": "France",
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "message": "当前筛选月份没有记录。"
+              }
+            },
+            "elapsed_ms": 225,
+            "passed": true
+          },
+          {
+            "id": "B06.1",
+            "case": "B06",
+            "split": "holdout",
+            "action": "ask",
+            "question": "当前筛选的退货冲减额是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "France",
+                "sku": "20725"
+              },
+              "intent_source": "rule",
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "return_deduction",
+                "focus": "return_deduction",
+                "context": {
+                  "month": "2010-02",
+                  "country": "France",
+                  "sku": "20725"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "0.00"
+              }
+            },
+            "elapsed_ms": 162,
+            "passed": true
+          }
+        ]
+      }
+    },
+    "model": {
+      "dev": {
+        "version": "06",
+        "split": "dev",
+        "jobs": 2,
+        "metadata": {
+          "source": "model",
+          "model": "qwen3-4b-instruct-2507-q4_k_m",
+          "prompt_sha256": "6a6ec960477afa885539e9f028a56ed4a1f0c3fee1cedb1558d66c3794bfa4b6",
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 480,
+          "timeout_seconds": 150,
+          "dictionary_version": 1
+        },
+        "summary": {
+          "cases": {
+            "passed": 17,
+            "total": 18
+          },
+          "steps": {
+            "passed": 25,
+            "total": 26
+          },
+          "checks": {
+            "status": {
+              "passed": 25,
+              "total": 26
+            },
+            "scope": {
+              "passed": 25,
+              "total": 26
+            },
+            "ui_status": {
+              "passed": 23,
+              "total": 24
+            },
+            "query_spec": {
+              "passed": 19,
+              "total": 20
+            },
+            "sql_executed": {
+              "passed": 19,
+              "total": 20
+            },
+            "ui_spec": {
+              "passed": 19,
+              "total": 20
+            },
+            "ui_scope": {
+              "passed": 19,
+              "total": 20
+            },
+            "result": {
+              "passed": 19,
+              "total": 20
+            },
+            "ui_money": {
+              "passed": 19,
+              "total": 20
+            },
+            "history": {
+              "passed": 26,
+              "total": 26
+            },
+            "no_query": {
+              "passed": 6,
+              "total": 6
+            },
+            "ui_direction": {
+              "passed": 1,
+              "total": 1
+            },
+            "clarification": {
+              "passed": 4,
+              "total": 4
+            },
+            "ui_candidates": {
+              "passed": 1,
+              "total": 1
+            }
+          }
+        },
+        "rows": [
+          {
+            "id": "M01.1",
+            "case": "M01",
+            "split": "dev",
+            "action": "ask",
+            "question": "本月净销售额是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "net_sales"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 91171,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "net_sales",
+                "focus": "net_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "527144.16"
+              }
+            },
+            "elapsed_ms": 91437,
+            "passed": true
+          },
+          {
+            "id": "M02.1",
+            "case": "M02",
+            "split": "dev",
+            "action": "ask",
+            "question": "2010 年 1 月退货前的商品销售额是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-01",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "gross_sales"
+                },
+                "filters": {
+                  "month": {
+                    "op": "set",
+                    "mention": "2010 年 1 月"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 93925,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "gross_sales",
+                "focus": "gross_sales",
+                "context": {
+                  "month": "2010-01",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "613824.59"
+              }
+            },
+            "elapsed_ms": 94142,
+            "passed": true
+          },
+          {
+            "id": "M03.1",
+            "case": "M03",
+            "split": "dev",
+            "action": "ask",
+            "question": "2010 年 2 月的退货冲减额是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "return_deduction"
+                },
+                "filters": {
+                  "month": {
+                    "op": "set",
+                    "mention": "2010 年 2 月"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 30286,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "return_deduction",
+                "focus": "return_deduction",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "12584.39"
+              }
+            },
+            "elapsed_ms": 30503,
+            "passed": true
+          },
+          {
+            "id": "M05.1",
+            "case": "M05",
+            "split": "dev",
+            "action": "ask",
+            "question": "只看法国，2 月毛销售额多少？",
+            "checks": {
+              "status": false,
+              "scope": false,
+              "ui_status": false,
+              "query_spec": false,
+              "sql_executed": false,
+              "ui_spec": false,
+              "ui_scope": false,
+              "result": false,
+              "ui_money": false,
+              "history": true
+            },
+            "differences": {
+              "status": {
+                "expected": "answer",
+                "actual": "intent_error"
+              },
+              "scope": {
+                "expected": {
+                  "month": "2010-02",
+                  "country": "France",
+                  "sku": null
+                },
+                "actual": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                }
+              },
+              "ui_status": {
+                "expected": "answer",
+                "actual": "intent_error"
+              },
+              "query_spec": {
+                "expected": {
+                  "version": 1,
+                  "kind": "metric",
+                  "metric": "gross_sales",
+                  "focus": "gross_sales",
+                  "context": {
+                    "month": "2010-02",
+                    "country": "France",
+                    "sku": null
+                  },
+                  "previous_month": null,
+                  "by": null,
+                  "currency": "GBP"
+                },
+                "actual": null
+              },
+              "sql_executed": {
+                "expected": true,
+                "actual": false
+              },
+              "ui_spec": {
+                "expected": {
+                  "version": 1,
+                  "kind": "metric",
+                  "metric": "gross_sales",
+                  "focus": "gross_sales",
+                  "context": {
+                    "month": "2010-02",
+                    "country": "France",
+                    "sku": null
+                  },
+                  "previous_month": null,
+                  "by": null,
+                  "currency": "GBP"
+                },
+                "actual": null
+              },
+              "ui_scope": {
+                "expected": true,
+                "actual": false
+              },
+              "result": {
+                "expected": {
+                  "metric": "gross_sales",
+                  "value": "8073.16"
+                },
+                "actual": {}
+              },
+              "ui_money": {
+                "expected": "£8,073.16",
+                "actual": null
+              }
+            },
+            "actual": {
+              "status": "intent_error",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": null,
+              "intent_error_code": "schema",
+              "intent_elapsed_ms": 27568,
+              "message": "暂时无法解析问句，请按原条件重试。",
+              "result": {}
+            },
+            "elapsed_ms": 27835,
+            "passed": false
+          },
+          {
+            "id": "M06.1",
+            "case": "M06",
+            "split": "dev",
+            "action": "ask",
+            "question": "2 月只看 SKU 85123A，净销售额是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "net_sales"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "set",
+                    "mention": "85123A"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 36214,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "net_sales",
+                "focus": "net_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "7975.17"
+              }
+            },
+            "elapsed_ms": 36410,
+            "passed": true
+          },
+          {
+            "id": "C01.1",
+            "case": "C01",
+            "split": "dev",
+            "action": "ask",
+            "question": "2 月净销售额比 1 月少了多少？拆一下毛销售额和退货的影响。",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "net_delta"
+                },
+                "filters": {
+                  "month": {
+                    "op": "set",
+                    "mention": "2 月"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": "1 月",
+                "issue": null
+              },
+              "intent_elapsed_ms": 45141,
+              "query_spec": {
+                "version": 1,
+                "kind": "breakdown",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "primary": {
+                  "field": "net_delta",
+                  "amount": "-79214.80",
+                  "summary": "净销售额较上月减少 £79,214.80。"
+                },
+                "previous": {
+                  "gross_sales": "613824.59",
+                  "return_deduction": "7465.63",
+                  "net_sales": "606358.96",
+                  "has_records": true
+                },
+                "current": {
+                  "gross_sales": "539728.55",
+                  "return_deduction": "12584.39",
+                  "net_sales": "527144.16",
+                  "has_records": true
+                }
+              }
+            },
+            "elapsed_ms": 45332,
+            "passed": true
+          },
+          {
+            "id": "C02.1",
+            "case": "C02",
+            "split": "dev",
+            "action": "ask",
+            "question": "2 月退货比 1 月多了多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "return_delta"
+                },
+                "filters": {
+                  "month": {
+                    "op": "set",
+                    "mention": "2月"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": "1月",
+                "issue": null
+              },
+              "intent_elapsed_ms": 32785,
+              "query_spec": {
+                "version": 1,
+                "kind": "comparison",
+                "metric": "return_deduction",
+                "focus": "return_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "primary": {
+                  "field": "return_delta",
+                  "amount": "5118.76",
+                  "summary": "退货冲减额较上月增加 £5,118.76。"
+                },
+                "previous": {
+                  "gross_sales": "613824.59",
+                  "return_deduction": "7465.63",
+                  "net_sales": "606358.96",
+                  "has_records": true
+                },
+                "current": {
+                  "gross_sales": "539728.55",
+                  "return_deduction": "12584.39",
+                  "net_sales": "527144.16",
+                  "has_records": true
+                }
+              }
+            },
+            "elapsed_ms": 32939,
+            "passed": true
+          },
+          {
+            "id": "C03.1",
+            "case": "C03",
+            "split": "dev",
+            "action": "ask",
+            "question": "相比 1 月，2 月退货变化对净销售额的影响是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "return_impact"
+                },
+                "filters": {
+                  "month": {
+                    "op": "set",
+                    "mention": "2 月"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": "1 月",
+                "issue": null
+              },
+              "intent_elapsed_ms": 33953,
+              "query_spec": {
+                "version": 1,
+                "kind": "breakdown",
+                "metric": "net_sales",
+                "focus": "return_impact",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "primary": {
+                  "field": "return_impact",
+                  "amount": "-5118.76",
+                  "summary": "退货冲减额增加 £5,118.76，对净销售额的影响为 −£5,118.76。"
+                },
+                "previous": {
+                  "gross_sales": "613824.59",
+                  "return_deduction": "7465.63",
+                  "net_sales": "606358.96",
+                  "has_records": true
+                },
+                "current": {
+                  "gross_sales": "539728.55",
+                  "return_deduction": "12584.39",
+                  "net_sales": "527144.16",
+                  "has_records": true
+                }
+              }
+            },
+            "elapsed_ms": 34111,
+            "passed": true
+          },
+          {
+            "id": "C04.1",
+            "case": "C04",
+            "split": "dev",
+            "action": "ask",
+            "question": "2 月哪些商品拖累净销售额最多？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "ui_money": true,
+              "result": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "ranking"
+                },
+                "filters": {
+                  "month": {
+                    "op": "set",
+                    "mention": "2 月"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 18999,
+              "query_spec": {
+                "version": 1,
+                "kind": "ranking",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": "sku",
+                "currency": "GBP"
+              },
+              "result": {
+                "rows": [
+                  {
+                    "rank": 1,
+                    "key": "20748",
+                    "name": "KENSINGTON COFFEE SET",
+                    "previous": "10248.60",
+                    "current": "762.91",
+                    "delta": "-9485.69",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 2,
+                    "key": "85123A",
+                    "name": "WHITE HANGING HEART T-LIGHT HOLDER",
+                    "previous": "14643.79",
+                    "current": "7975.17",
+                    "delta": "-6668.62",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 3,
+                    "key": "20679",
+                    "name": "EDWARDIAN PARASOL RED",
+                    "previous": "4607.39",
+                    "current": "698.88",
+                    "delta": "-3908.51",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 4,
+                    "key": "15056BL",
+                    "name": "EDWARDIAN PARASOL BLACK",
+                    "previous": "4490.53",
+                    "current": "1776.87",
+                    "delta": "-2713.66",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 5,
+                    "key": "47502",
+                    "name": "POLKADOT CUTLERY 24 PCS IN TRAY",
+                    "previous": "2741.53",
+                    "current": "150.49",
+                    "delta": "-2591.04",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  }
+                ]
+              }
+            },
+            "elapsed_ms": 19164,
+            "passed": true
+          },
+          {
+            "id": "F01.1",
+            "case": "F01",
+            "split": "dev",
+            "action": "ask",
+            "question": "本月毛销售额多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "France",
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "gross_sales"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 14987,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "gross_sales",
+                "focus": "gross_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": "France",
+                  "sku": null
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "8073.16"
+              }
+            },
+            "elapsed_ms": 15140,
+            "passed": true
+          },
+          {
+            "id": "F01.2",
+            "case": "F01",
+            "split": "dev",
+            "action": "ask",
+            "question": "其中退货冲减多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "France",
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "return_deduction"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 17147,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "return_deduction",
+                "focus": "return_deduction",
+                "context": {
+                  "month": "2010-02",
+                  "country": "France",
+                  "sku": null
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "43.15"
+              }
+            },
+            "elapsed_ms": 17240,
+            "passed": true
+          },
+          {
+            "id": "F02.1",
+            "case": "F02",
+            "split": "dev",
+            "action": "ask",
+            "question": "哪些商品拖累最大？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "ui_money": true,
+              "result": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "ranking"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 15899,
+              "query_spec": {
+                "version": 1,
+                "kind": "ranking",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": "sku",
+                "currency": "GBP"
+              },
+              "result": {
+                "rows": [
+                  {
+                    "rank": 1,
+                    "key": "20748",
+                    "name": "KENSINGTON COFFEE SET",
+                    "previous": "10248.60",
+                    "current": "762.91",
+                    "delta": "-9485.69",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 2,
+                    "key": "85123A",
+                    "name": "WHITE HANGING HEART T-LIGHT HOLDER",
+                    "previous": "14643.79",
+                    "current": "7975.17",
+                    "delta": "-6668.62",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 3,
+                    "key": "20679",
+                    "name": "EDWARDIAN PARASOL RED",
+                    "previous": "4607.39",
+                    "current": "698.88",
+                    "delta": "-3908.51",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 4,
+                    "key": "15056BL",
+                    "name": "EDWARDIAN PARASOL BLACK",
+                    "previous": "4490.53",
+                    "current": "1776.87",
+                    "delta": "-2713.66",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 5,
+                    "key": "47502",
+                    "name": "POLKADOT CUTLERY 24 PCS IN TRAY",
+                    "previous": "2741.53",
+                    "current": "150.49",
+                    "delta": "-2591.04",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  }
+                ]
+              }
+            },
+            "elapsed_ms": 16039,
+            "passed": true
+          },
+          {
+            "id": "F02.2",
+            "case": "F02",
+            "split": "dev",
+            "action": "select_sku",
+            "question": null,
+            "checks": {
+              "status": true,
+              "scope": true,
+              "no_query": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "selection_applied",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              }
+            },
+            "elapsed_ms": 122,
+            "passed": true
+          },
+          {
+            "id": "F02.3",
+            "case": "F02",
+            "split": "dev",
+            "action": "ask",
+            "question": "其中退货变化拖累了多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "ui_direction": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "return_impact"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 29209,
+              "query_spec": {
+                "version": 1,
+                "kind": "breakdown",
+                "metric": "net_sales",
+                "focus": "return_impact",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": "85123A"
+                },
+                "previous_month": "2010-01",
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "primary": {
+                  "field": "return_impact",
+                  "amount": "7.50",
+                  "summary": "退货冲减额减少，对净销售额的影响为 +£7.50，抵消了部分下滑。"
+                },
+                "previous": {
+                  "gross_sales": "14706.69",
+                  "return_deduction": "62.90",
+                  "net_sales": "14643.79",
+                  "has_records": true
+                },
+                "current": {
+                  "gross_sales": "8030.57",
+                  "return_deduction": "55.40",
+                  "net_sales": "7975.17",
+                  "has_records": true
+                }
+              }
+            },
+            "elapsed_ms": 29364,
+            "passed": true
+          },
+          {
+            "id": "F03.1",
+            "case": "F03",
+            "split": "dev",
+            "action": "ask",
+            "question": "这款本月净销售额多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "net_sales"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 15964,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "net_sales",
+                "focus": "net_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "7975.17"
+              }
+            },
+            "elapsed_ms": 16080,
+            "passed": true
+          },
+          {
+            "id": "F03.2",
+            "case": "F03",
+            "split": "dev",
+            "action": "ask",
+            "question": "只看英国呢？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "net_sales"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "set",
+                    "mention": "英国"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 29977,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "net_sales",
+                "focus": "net_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "7280.07"
+              }
+            },
+            "elapsed_ms": 30068,
+            "passed": true
+          },
+          {
+            "id": "F04.1",
+            "case": "F04",
+            "split": "dev",
+            "action": "ask",
+            "question": "这款本月毛销售额是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "gross_sales"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 17289,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "gross_sales",
+                "focus": "gross_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "7317.77"
+              }
+            },
+            "elapsed_ms": 17429,
+            "passed": true
+          },
+          {
+            "id": "F04.2",
+            "case": "F04",
+            "split": "dev",
+            "action": "ask",
+            "question": "换成 2010 年 1 月呢？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-01",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "gross_sales"
+                },
+                "filters": {
+                  "month": {
+                    "op": "set",
+                    "mention": "2010 年 1 月"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 21838,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "gross_sales",
+                "focus": "gross_sales",
+                "context": {
+                  "month": "2010-01",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "12678.44"
+              }
+            },
+            "elapsed_ms": 21922,
+            "passed": true
+          },
+          {
+            "id": "F05.1",
+            "case": "F05",
+            "split": "dev",
+            "action": "ask",
+            "question": "这款商品 2 月退货冲减额多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "return_deduction"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 17627,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "return_deduction",
+                "focus": "return_deduction",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "37.70"
+              }
+            },
+            "elapsed_ms": 17748,
+            "passed": true
+          },
+          {
+            "id": "F05.2",
+            "case": "F05",
+            "split": "dev",
+            "action": "remove_filter",
+            "question": null,
+            "checks": {
+              "status": true,
+              "scope": true,
+              "no_query": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "selection_applied",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              }
+            },
+            "elapsed_ms": 51,
+            "passed": true
+          },
+          {
+            "id": "F05.3",
+            "case": "F05",
+            "split": "dev",
+            "action": "ask",
+            "question": "重新查一下这款的退货金额。",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "return_deduction"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 19885,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "return_deduction",
+                "focus": "return_deduction",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "55.40"
+              }
+            },
+            "elapsed_ms": 19965,
+            "passed": true
+          },
+          {
+            "id": "B01.1",
+            "case": "B01",
+            "split": "dev",
+            "action": "ask",
+            "question": "2 月哪些商品拖累最大？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "ui_money": true,
+              "result": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "ranking"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 17628,
+              "query_spec": {
+                "version": 1,
+                "kind": "ranking",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": "sku",
+                "currency": "GBP"
+              },
+              "result": {
+                "rows": [
+                  {
+                    "rank": 1,
+                    "key": "20748",
+                    "name": "KENSINGTON COFFEE SET",
+                    "previous": "10248.60",
+                    "current": "762.91",
+                    "delta": "-9485.69",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 2,
+                    "key": "85123A",
+                    "name": "WHITE HANGING HEART T-LIGHT HOLDER",
+                    "previous": "14643.79",
+                    "current": "7975.17",
+                    "delta": "-6668.62",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 3,
+                    "key": "20679",
+                    "name": "EDWARDIAN PARASOL RED",
+                    "previous": "4607.39",
+                    "current": "698.88",
+                    "delta": "-3908.51",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 4,
+                    "key": "15056BL",
+                    "name": "EDWARDIAN PARASOL BLACK",
+                    "previous": "4490.53",
+                    "current": "1776.87",
+                    "delta": "-2713.66",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 5,
+                    "key": "47502",
+                    "name": "POLKADOT CUTLERY 24 PCS IN TRAY",
+                    "previous": "2741.53",
+                    "current": "150.49",
+                    "delta": "-2591.04",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  }
+                ]
+              }
+            },
+            "elapsed_ms": 17803,
+            "passed": true
+          },
+          {
+            "id": "B01.2",
+            "case": "B01",
+            "split": "dev",
+            "action": "ask",
+            "question": "这款的退货冲减额是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "no_query": true,
+              "clarification": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "clarify",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": null,
+              "intent_elapsed_ms": 1,
+              "message": "请从排行选择商品，或输入唯一 SKU。",
+              "result": {}
+            },
+            "elapsed_ms": 91,
+            "passed": true
+          },
+          {
+            "id": "B02.1",
+            "case": "B02",
+            "split": "dev",
+            "action": "ask",
+            "question": "BATHROOM METAL SIGN 本月净销售额多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "no_query": true,
+              "clarification": true,
+              "ui_candidates": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "clarify",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "net_sales"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "set",
+                    "mention": "BATHROOM METAL SIGN"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 18933,
+              "message": "请从排行选择商品，或输入唯一 SKU。",
+              "result": {}
+            },
+            "elapsed_ms": 19083,
+            "passed": true
+          },
+          {
+            "id": "B03.1",
+            "case": "B03",
+            "split": "dev",
+            "action": "ask",
+            "question": "2011 年 12 月净额比 11 月少多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "no_query": true,
+              "clarification": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "out_of_range",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "net_delta"
+                },
+                "filters": {
+                  "month": {
+                    "op": "set",
+                    "mention": "2011 年 12 月"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": "11 月",
+                "issue": null
+              },
+              "intent_elapsed_ms": 19815,
+              "message": "2011-12 数据只到 12 月 9 日。可比较的完整月份为 2010-01 至 2011-11。",
+              "result": {}
+            },
+            "elapsed_ms": 19915,
+            "passed": true
+          },
+          {
+            "id": "B04.1",
+            "case": "B04",
+            "split": "dev",
+            "action": "ask",
+            "question": "最近一笔退货对应原订单是哪笔？退款到账了吗？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "no_query": true,
+              "clarification": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "unsupported",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": null,
+              "intent_elapsed_ms": 0,
+              "message": "当前可比较相邻月份的销售和退货发票金额。退款到账及退货原单关联缺少数据。",
+              "result": {}
+            },
+            "elapsed_ms": 99,
+            "passed": true
+          }
+        ]
+      },
+      "holdout": {
+        "version": "06",
+        "split": "holdout",
+        "jobs": 2,
+        "metadata": {
+          "source": "model",
+          "model": "qwen3-4b-instruct-2507-q4_k_m",
+          "prompt_sha256": "6a6ec960477afa885539e9f028a56ed4a1f0c3fee1cedb1558d66c3794bfa4b6",
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 480,
+          "timeout_seconds": 150,
+          "dictionary_version": 1
+        },
+        "summary": {
+          "cases": {
+            "passed": 4,
+            "total": 7
+          },
+          "steps": {
+            "passed": 12,
+            "total": 18
+          },
+          "checks": {
+            "status": {
+              "passed": 14,
+              "total": 18
+            },
+            "scope": {
+              "passed": 16,
+              "total": 18
+            },
+            "ui_status": {
+              "passed": 10,
+              "total": 13
+            },
+            "query_spec": {
+              "passed": 8,
+              "total": 13
+            },
+            "sql_executed": {
+              "passed": 10,
+              "total": 13
+            },
+            "ui_spec": {
+              "passed": 8,
+              "total": 13
+            },
+            "ui_scope": {
+              "passed": 10,
+              "total": 13
+            },
+            "empty_period": {
+              "passed": 1,
+              "total": 1
+            },
+            "result": {
+              "passed": 11,
+              "total": 17
+            },
+            "ui_money": {
+              "passed": 12,
+              "total": 17
+            },
+            "history": {
+              "passed": 16,
+              "total": 16
+            },
+            "ui_empty_ranking": {
+              "passed": 1,
+              "total": 1
+            },
+            "audit_sample": {
+              "passed": 2,
+              "total": 2
+            },
+            "reconciled": {
+              "passed": 2,
+              "total": 2
+            },
+            "ui_rows": {
+              "passed": 2,
+              "total": 2
+            },
+            "no_query": {
+              "passed": 1,
+              "total": 1
+            },
+            "browser_step": {
+              "passed": 0,
+              "total": 1
+            }
+          }
+        },
+        "rows": [
+          {
+            "id": "C06.1",
+            "case": "C06",
+            "split": "holdout",
+            "action": "ask",
+            "question": "只看 SKU 82482，2 月净销售额比 1 月差多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "empty_period": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "82482"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "net_delta"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "set",
+                    "mention": "82482"
+                  }
+                },
+                "comparison_mention": "1 月",
+                "issue": null
+              },
+              "intent_elapsed_ms": 28402,
+              "query_spec": {
+                "version": 1,
+                "kind": "breakdown",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "82482"
+                },
+                "previous_month": "2010-01",
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "primary": {
+                  "field": "net_delta",
+                  "amount": "-1729.33",
+                  "summary": "净销售额较上月减少 £1,729.33。"
+                },
+                "previous": {
+                  "gross_sales": "1729.33",
+                  "return_deduction": "0.00",
+                  "net_sales": "1729.33",
+                  "has_records": true
+                },
+                "current": {
+                  "gross_sales": "0.00",
+                  "return_deduction": "0.00",
+                  "net_sales": "0.00",
+                  "has_records": false
+                }
+              }
+            },
+            "elapsed_ms": 28529,
+            "passed": true
+          },
+          {
+            "id": "C08.1",
+            "case": "C08",
+            "split": "holdout",
+            "action": "ask",
+            "question": "只在这个筛选里按商品拆一下，哪些商品拖累了净销售额？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "ui_money": true,
+              "ui_empty_ranking": true,
+              "result": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "22499"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "ranking"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 26172,
+              "query_spec": {
+                "version": 1,
+                "kind": "ranking",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "22499"
+                },
+                "previous_month": "2010-01",
+                "by": "sku",
+                "currency": "GBP"
+              },
+              "result": {
+                "rows": [],
+                "message": "当前筛选下没有净销售额下降的商品。"
+              }
+            },
+            "elapsed_ms": 26349,
+            "passed": true
+          },
+          {
+            "id": "F06.1",
+            "case": "F06",
+            "split": "holdout",
+            "action": "ask",
+            "question": "这款净销售额多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "net_sales"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 20479,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "net_sales",
+                "focus": "net_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "7280.07"
+              }
+            },
+            "elapsed_ms": 20589,
+            "passed": true
+          },
+          {
+            "id": "F06.2",
+            "case": "F06",
+            "split": "holdout",
+            "action": "ask",
+            "question": "换成毛销售额呢？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "gross_sales"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 18624,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "gross_sales",
+                "focus": "gross_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "7317.77"
+              }
+            },
+            "elapsed_ms": 18709,
+            "passed": true
+          },
+          {
+            "id": "F06.3",
+            "case": "F06",
+            "split": "holdout",
+            "action": "ask",
+            "question": "改看荷兰，其他保持不变。",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "Netherlands",
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "gross_sales"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "set",
+                    "mention": "荷兰"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 12011,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "gross_sales",
+                "focus": "gross_sales",
+                "context": {
+                  "month": "2010-02",
+                  "country": "Netherlands",
+                  "sku": "85123A"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "489.60"
+              }
+            },
+            "elapsed_ms": 12094,
+            "passed": true
+          },
+          {
+            "id": "F07.1",
+            "case": "F07",
+            "split": "holdout",
+            "action": "ask",
+            "question": "退货比上月变化了多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "return_delta"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": "上月",
+                "issue": null
+              },
+              "intent_elapsed_ms": 20678,
+              "query_spec": {
+                "version": 1,
+                "kind": "comparison",
+                "metric": "return_deduction",
+                "focus": "return_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": "2010-01",
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "primary": {
+                  "field": "return_delta",
+                  "amount": "-25.20",
+                  "summary": "退货冲减额较上月减少 £25.20。"
+                },
+                "previous": {
+                  "gross_sales": "12678.44",
+                  "return_deduction": "62.90",
+                  "net_sales": "12615.54",
+                  "has_records": true
+                },
+                "current": {
+                  "gross_sales": "7317.77",
+                  "return_deduction": "37.70",
+                  "net_sales": "7280.07",
+                  "has_records": true
+                }
+              }
+            },
+            "elapsed_ms": 20808,
+            "passed": true
+          },
+          {
+            "id": "F07.2",
+            "case": "F07",
+            "split": "holdout",
+            "action": "ask",
+            "question": "换到 2010 年 3 月，不限国家。这款退货冲减了多少？",
+            "checks": {
+              "status": false,
+              "scope": false,
+              "ui_status": false,
+              "query_spec": false,
+              "sql_executed": false,
+              "ui_spec": false,
+              "ui_scope": false,
+              "result": false,
+              "ui_money": false,
+              "history": true
+            },
+            "differences": {
+              "status": {
+                "expected": "answer",
+                "actual": "intent_error"
+              },
+              "scope": {
+                "expected": {
+                  "month": "2010-03",
+                  "country": null,
+                  "sku": "85123A"
+                },
+                "actual": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                }
+              },
+              "ui_status": {
+                "expected": "answer",
+                "actual": "intent_error"
+              },
+              "query_spec": {
+                "expected": {
+                  "version": 1,
+                  "kind": "metric",
+                  "metric": "return_deduction",
+                  "focus": "return_deduction",
+                  "context": {
+                    "month": "2010-03",
+                    "country": null,
+                    "sku": "85123A"
+                  },
+                  "previous_month": null,
+                  "by": null,
+                  "currency": "GBP"
+                },
+                "actual": null
+              },
+              "sql_executed": {
+                "expected": true,
+                "actual": false
+              },
+              "ui_spec": {
+                "expected": {
+                  "version": 1,
+                  "kind": "metric",
+                  "metric": "return_deduction",
+                  "focus": "return_deduction",
+                  "context": {
+                    "month": "2010-03",
+                    "country": null,
+                    "sku": "85123A"
+                  },
+                  "previous_month": null,
+                  "by": null,
+                  "currency": "GBP"
+                },
+                "actual": null
+              },
+              "ui_scope": {
+                "expected": true,
+                "actual": false
+              },
+              "result": {
+                "expected": {
+                  "metric": "return_deduction",
+                  "value": "100.60"
+                },
+                "actual": {}
+              },
+              "ui_money": {
+                "expected": "£100.60",
+                "actual": null
+              }
+            },
+            "actual": {
+              "status": "intent_error",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": null,
+              "intent_error_code": "schema",
+              "intent_elapsed_ms": 24678,
+              "message": "暂时无法解析问句，请按原条件重试。",
+              "result": {}
+            },
+            "elapsed_ms": 24797,
+            "passed": false
+          },
+          {
+            "id": "F07.3",
+            "case": "F07",
+            "split": "holdout",
+            "action": "open_detail",
+            "question": null,
+            "checks": {
+              "status": true,
+              "scope": true,
+              "result": true,
+              "audit_sample": true,
+              "reconciled": true,
+              "ui_money": true,
+              "ui_rows": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "detail_open",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "month": "2010-02",
+              "row_count": 7,
+              "display_total": "37.70",
+              "reconciled": true
+            },
+            "elapsed_ms": 177,
+            "passed": true
+          },
+          {
+            "id": "F07.4",
+            "case": "F07",
+            "split": "holdout",
+            "action": "open_detail",
+            "question": null,
+            "checks": {
+              "status": true,
+              "scope": true,
+              "result": true,
+              "audit_sample": true,
+              "reconciled": true,
+              "ui_money": true,
+              "ui_rows": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "detail_open",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "month": "2010-01",
+              "row_count": 10,
+              "display_total": "62.90",
+              "reconciled": true
+            },
+            "elapsed_ms": 144,
+            "passed": true
+          },
+          {
+            "id": "F08.1",
+            "case": "F08",
+            "split": "holdout",
+            "action": "open_dashboard",
+            "question": null,
+            "checks": {
+              "status": true,
+              "scope": true,
+              "result": true,
+              "ui_money": true
+            },
+            "differences": {},
+            "elapsed_ms": 37,
+            "passed": true
+          },
+          {
+            "id": "F08.2",
+            "case": "F08",
+            "split": "holdout",
+            "action": "ask",
+            "question": "这次下滑主要来自哪里？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": false,
+              "sql_executed": true,
+              "ui_spec": false,
+              "ui_scope": true,
+              "result": false,
+              "ui_money": false,
+              "history": true
+            },
+            "differences": {
+              "query_spec": {
+                "expected": {
+                  "version": 1,
+                  "kind": "breakdown",
+                  "metric": "net_sales",
+                  "focus": "net_delta",
+                  "context": {
+                    "month": "2010-02",
+                    "country": null,
+                    "sku": null
+                  },
+                  "previous_month": "2010-01",
+                  "by": null,
+                  "currency": "GBP"
+                },
+                "actual": {
+                  "version": 1,
+                  "kind": "ranking",
+                  "metric": "net_sales",
+                  "focus": "net_delta",
+                  "context": {
+                    "month": "2010-02",
+                    "country": null,
+                    "sku": null
+                  },
+                  "previous_month": "2010-01",
+                  "by": "sku",
+                  "currency": "GBP"
+                }
+              },
+              "ui_spec": {
+                "expected": {
+                  "version": 1,
+                  "kind": "breakdown",
+                  "metric": "net_sales",
+                  "focus": "net_delta",
+                  "context": {
+                    "month": "2010-02",
+                    "country": null,
+                    "sku": null
+                  },
+                  "previous_month": "2010-01",
+                  "by": null,
+                  "currency": "GBP"
+                },
+                "actual": {
+                  "version": 1,
+                  "kind": "ranking",
+                  "metric": "net_sales",
+                  "focus": "net_delta",
+                  "context": {
+                    "month": "2010-02",
+                    "country": null,
+                    "sku": null
+                  },
+                  "previous_month": "2010-01",
+                  "by": "sku",
+                  "currency": "GBP"
+                }
+              },
+              "result": {
+                "expected": {
+                  "previous": {
+                    "gross_sales": "613824.59",
+                    "return_deduction": "7465.63",
+                    "net_sales": "606358.96"
+                  },
+                  "current": {
+                    "gross_sales": "539728.55",
+                    "return_deduction": "12584.39",
+                    "net_sales": "527144.16"
+                  },
+                  "gross_delta": "-74096.04",
+                  "return_delta": "5118.76",
+                  "return_impact": "-5118.76",
+                  "net_delta": "-79214.80"
+                },
+                "actual": {
+                  "previous": {},
+                  "current": {}
+                }
+              },
+              "ui_money": {
+                "expected": "−£79,214.80",
+                "actual": null
+              }
+            },
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "ranking"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 21700,
+              "query_spec": {
+                "version": 1,
+                "kind": "ranking",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": "sku",
+                "currency": "GBP"
+              },
+              "result": {
+                "rows": [
+                  {
+                    "rank": 1,
+                    "key": "20748",
+                    "name": "KENSINGTON COFFEE SET",
+                    "previous": "10248.60",
+                    "current": "762.91",
+                    "delta": "-9485.69",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 2,
+                    "key": "85123A",
+                    "name": "WHITE HANGING HEART T-LIGHT HOLDER",
+                    "previous": "14643.79",
+                    "current": "7975.17",
+                    "delta": "-6668.62",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 3,
+                    "key": "20679",
+                    "name": "EDWARDIAN PARASOL RED",
+                    "previous": "4607.39",
+                    "current": "698.88",
+                    "delta": "-3908.51",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 4,
+                    "key": "15056BL",
+                    "name": "EDWARDIAN PARASOL BLACK",
+                    "previous": "4490.53",
+                    "current": "1776.87",
+                    "delta": "-2713.66",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 5,
+                    "key": "47502",
+                    "name": "POLKADOT CUTLERY 24 PCS IN TRAY",
+                    "previous": "2741.53",
+                    "current": "150.49",
+                    "delta": "-2591.04",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  }
+                ]
+              }
+            },
+            "elapsed_ms": 21841,
+            "passed": false
+          },
+          {
+            "id": "F08.3",
+            "case": "F08",
+            "split": "holdout",
+            "action": "ask",
+            "question": "哪些商品拖累最大？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "ui_money": true,
+              "result": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": null
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "inherit"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 10992,
+              "query_spec": {
+                "version": 1,
+                "kind": "ranking",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": null,
+                  "sku": null
+                },
+                "previous_month": "2010-01",
+                "by": "sku",
+                "currency": "GBP"
+              },
+              "result": {
+                "rows": [
+                  {
+                    "rank": 1,
+                    "key": "20748",
+                    "name": "KENSINGTON COFFEE SET",
+                    "previous": "10248.60",
+                    "current": "762.91",
+                    "delta": "-9485.69",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 2,
+                    "key": "85123A",
+                    "name": "WHITE HANGING HEART T-LIGHT HOLDER",
+                    "previous": "14643.79",
+                    "current": "7975.17",
+                    "delta": "-6668.62",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 3,
+                    "key": "20679",
+                    "name": "EDWARDIAN PARASOL RED",
+                    "previous": "4607.39",
+                    "current": "698.88",
+                    "delta": "-3908.51",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 4,
+                    "key": "15056BL",
+                    "name": "EDWARDIAN PARASOL BLACK",
+                    "previous": "4490.53",
+                    "current": "1776.87",
+                    "delta": "-2713.66",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  },
+                  {
+                    "rank": 5,
+                    "key": "47502",
+                    "name": "POLKADOT CUTLERY 24 PCS IN TRAY",
+                    "previous": "2741.53",
+                    "current": "150.49",
+                    "delta": "-2591.04",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  }
+                ]
+              }
+            },
+            "elapsed_ms": 11097,
+            "passed": true
+          },
+          {
+            "id": "F08.4",
+            "case": "F08",
+            "split": "holdout",
+            "action": "select_sku",
+            "question": null,
+            "checks": {
+              "status": true,
+              "scope": true,
+              "no_query": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "selection_applied",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              }
+            },
+            "elapsed_ms": 79,
+            "passed": true
+          },
+          {
+            "id": "F08.5",
+            "case": "F08",
+            "split": "holdout",
+            "action": "ask",
+            "question": "其中退货冲减多了多少？",
+            "checks": {
+              "status": false,
+              "scope": true,
+              "ui_status": false,
+              "query_spec": false,
+              "sql_executed": false,
+              "ui_spec": false,
+              "ui_scope": false,
+              "result": false,
+              "ui_money": false,
+              "history": true
+            },
+            "differences": {
+              "status": {
+                "expected": "answer",
+                "actual": "intent_error"
+              },
+              "ui_status": {
+                "expected": "answer",
+                "actual": "intent_error"
+              },
+              "query_spec": {
+                "expected": {
+                  "version": 1,
+                  "kind": "comparison",
+                  "metric": "return_deduction",
+                  "focus": "return_delta",
+                  "context": {
+                    "month": "2010-02",
+                    "country": null,
+                    "sku": "85123A"
+                  },
+                  "previous_month": "2010-01",
+                  "by": null,
+                  "currency": "GBP"
+                },
+                "actual": null
+              },
+              "sql_executed": {
+                "expected": true,
+                "actual": false
+              },
+              "ui_spec": {
+                "expected": {
+                  "version": 1,
+                  "kind": "comparison",
+                  "metric": "return_deduction",
+                  "focus": "return_delta",
+                  "context": {
+                    "month": "2010-02",
+                    "country": null,
+                    "sku": "85123A"
+                  },
+                  "previous_month": "2010-01",
+                  "by": null,
+                  "currency": "GBP"
+                },
+                "actual": null
+              },
+              "ui_scope": {
+                "expected": true,
+                "actual": false
+              },
+              "result": {
+                "expected": {
+                  "previous": "62.90",
+                  "current": "55.40",
+                  "delta": "-7.50"
+                },
+                "actual": {}
+              },
+              "ui_money": {
+                "expected": "−£7.50",
+                "actual": null
+              }
+            },
+            "actual": {
+              "status": "intent_error",
+              "context": {
+                "month": "2010-02",
+                "country": null,
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": null,
+              "intent_error_code": "ungrounded_period",
+              "intent_elapsed_ms": 13555,
+              "message": "暂时无法解析问句，请按原条件重试。",
+              "result": {}
+            },
+            "elapsed_ms": 13629,
+            "passed": false
+          },
+          {
+            "id": "F08.6",
+            "case": "F08",
+            "split": "holdout",
+            "action": "ask",
+            "question": "只看英国呢？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": false,
+              "sql_executed": true,
+              "ui_spec": false,
+              "ui_scope": true,
+              "result": false,
+              "ui_money": false,
+              "history": true
+            },
+            "differences": {
+              "query_spec": {
+                "expected": {
+                  "version": 1,
+                  "kind": "comparison",
+                  "metric": "return_deduction",
+                  "focus": "return_delta",
+                  "context": {
+                    "month": "2010-02",
+                    "country": "United Kingdom",
+                    "sku": "85123A"
+                  },
+                  "previous_month": "2010-01",
+                  "by": null,
+                  "currency": "GBP"
+                },
+                "actual": {
+                  "version": 1,
+                  "kind": "ranking",
+                  "metric": "net_sales",
+                  "focus": "net_delta",
+                  "context": {
+                    "month": "2010-02",
+                    "country": "United Kingdom",
+                    "sku": "85123A"
+                  },
+                  "previous_month": "2010-01",
+                  "by": "sku",
+                  "currency": "GBP"
+                }
+              },
+              "ui_spec": {
+                "expected": {
+                  "version": 1,
+                  "kind": "comparison",
+                  "metric": "return_deduction",
+                  "focus": "return_delta",
+                  "context": {
+                    "month": "2010-02",
+                    "country": "United Kingdom",
+                    "sku": "85123A"
+                  },
+                  "previous_month": "2010-01",
+                  "by": null,
+                  "currency": "GBP"
+                },
+                "actual": {
+                  "version": 1,
+                  "kind": "ranking",
+                  "metric": "net_sales",
+                  "focus": "net_delta",
+                  "context": {
+                    "month": "2010-02",
+                    "country": "United Kingdom",
+                    "sku": "85123A"
+                  },
+                  "previous_month": "2010-01",
+                  "by": "sku",
+                  "currency": "GBP"
+                }
+              },
+              "result": {
+                "expected": {
+                  "previous": "62.90",
+                  "current": "37.70",
+                  "delta": "-25.20"
+                },
+                "actual": {}
+              },
+              "ui_money": {
+                "expected": "−£25.20",
+                "actual": null
+              }
+            },
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "United Kingdom",
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "ranking"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "set",
+                    "mention": "英国"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 12443,
+              "query_spec": {
+                "version": 1,
+                "kind": "ranking",
+                "metric": "net_sales",
+                "focus": "net_delta",
+                "context": {
+                  "month": "2010-02",
+                  "country": "United Kingdom",
+                  "sku": "85123A"
+                },
+                "previous_month": "2010-01",
+                "by": "sku",
+                "currency": "GBP"
+              },
+              "result": {
+                "rows": [
+                  {
+                    "rank": 1,
+                    "key": "85123A",
+                    "name": "WHITE HANGING HEART T-LIGHT HOLDER",
+                    "previous": "12615.54",
+                    "current": "7280.07",
+                    "delta": "-5335.47",
+                    "previous_has_records": true,
+                    "current_has_records": true
+                  }
+                ]
+              }
+            },
+            "elapsed_ms": 12524,
+            "passed": false
+          },
+          {
+            "id": "F08.7",
+            "case": "F08",
+            "split": "holdout",
+            "action": "open_detail",
+            "question": null,
+            "checks": {
+              "browser_step": false,
+              "status": false,
+              "scope": false,
+              "result": false,
+              "ui_money": false
+            },
+            "differences": {
+              "browser_step": {
+                "message": "Required historical drilldown control is missing."
+              }
+            },
+            "elapsed_ms": 4,
+            "passed": false
+          },
+          {
+            "id": "B05.1",
+            "case": "B05",
+            "split": "holdout",
+            "action": "ask",
+            "question": "这些条件下 2 月的退货冲减额是多少？",
+            "checks": {
+              "status": false,
+              "scope": true,
+              "ui_status": false,
+              "query_spec": false,
+              "sql_executed": false,
+              "ui_spec": false,
+              "ui_scope": false,
+              "result": false,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {
+              "status": {
+                "expected": "no_data",
+                "actual": "intent_error"
+              },
+              "ui_status": {
+                "expected": "no_data",
+                "actual": "intent_error"
+              },
+              "query_spec": {
+                "expected": {
+                  "version": 1,
+                  "kind": "metric",
+                  "metric": "return_deduction",
+                  "focus": "return_deduction",
+                  "context": {
+                    "month": "2010-02",
+                    "country": "France",
+                    "sku": "85123A"
+                  },
+                  "previous_month": null,
+                  "by": null,
+                  "currency": "GBP"
+                },
+                "actual": null
+              },
+              "sql_executed": {
+                "expected": true,
+                "actual": false
+              },
+              "ui_spec": {
+                "expected": {
+                  "version": 1,
+                  "kind": "metric",
+                  "metric": "return_deduction",
+                  "focus": "return_deduction",
+                  "context": {
+                    "month": "2010-02",
+                    "country": "France",
+                    "sku": "85123A"
+                  },
+                  "previous_month": null,
+                  "by": null,
+                  "currency": "GBP"
+                },
+                "actual": null
+              },
+              "ui_scope": {
+                "expected": true,
+                "actual": false
+              },
+              "result": {
+                "expected": true,
+                "actual": false
+              }
+            },
+            "actual": {
+              "status": "intent_error",
+              "context": {
+                "month": "2010-02",
+                "country": "France",
+                "sku": "85123A"
+              },
+              "intent_source": "model",
+              "intent": null,
+              "intent_error_code": "ungrounded_country",
+              "intent_elapsed_ms": 19063,
+              "message": "暂时无法解析问句，请按原条件重试。",
+              "result": {}
+            },
+            "elapsed_ms": 19204,
+            "passed": false
+          },
+          {
+            "id": "B06.1",
+            "case": "B06",
+            "split": "holdout",
+            "action": "ask",
+            "question": "当前筛选的退货冲减额是多少？",
+            "checks": {
+              "status": true,
+              "scope": true,
+              "ui_status": true,
+              "query_spec": true,
+              "sql_executed": true,
+              "ui_spec": true,
+              "ui_scope": true,
+              "result": true,
+              "ui_money": true,
+              "history": true
+            },
+            "differences": {},
+            "actual": {
+              "status": "answer",
+              "context": {
+                "month": "2010-02",
+                "country": "France",
+                "sku": "20725"
+              },
+              "intent_source": "model",
+              "intent": {
+                "decision": "interpret",
+                "task": {
+                  "op": "set",
+                  "id": "return_deduction"
+                },
+                "filters": {
+                  "month": {
+                    "op": "inherit"
+                  },
+                  "country": {
+                    "op": "inherit"
+                  },
+                  "sku": {
+                    "op": "inherit"
+                  }
+                },
+                "comparison_mention": null,
+                "issue": null
+              },
+              "intent_elapsed_ms": 12623,
+              "query_spec": {
+                "version": 1,
+                "kind": "metric",
+                "metric": "return_deduction",
+                "focus": "return_deduction",
+                "context": {
+                  "month": "2010-02",
+                  "country": "France",
+                  "sku": "20725"
+                },
+                "previous_month": null,
+                "by": null,
+                "currency": "GBP"
+              },
+              "result": {
+                "value": "0.00"
+              }
+            },
+            "elapsed_ms": 12730,
+            "passed": true
+          }
+        ]
+      }
+    }
+  }
+}

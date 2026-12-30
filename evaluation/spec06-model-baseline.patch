@@ -1,0 +1,199 @@
+--- a/chatbi/conversation.py
++++ b/chatbi/conversation.py
+@@ -9,6 +9,7 @@
+ 
+ from .business_dictionary import COUNTRY_ALIASES
+ from .intents import MONTH_MENTION, detect_task, metric_clarification, resolve_month, unsupported_question
++from .followup import explicit_baseline, is_comparison, scope_only, task_evidence
+ from .model_intent import IntentError, normalized, validate_intent
+ from .monthly import month_start, shift_month, validate_month
+ from .queryspec import TASKS, execute_task
+@@ -284,6 +285,8 @@
+         if explicit_current != current:
+             return FIELD_PROMPTS["month"]
+     if mention is None:
++        mention = explicit_baseline(question) if is_comparison(task) else None
++    if mention is None:
+         return None
+     start = month_start(current)
+     if not start or current == "0001-01":
+@@ -301,7 +304,7 @@
+     return None
+ 
+ 
+-def apply_model_intent(state, question, intent, database):
++def apply_model_intent(state, question, intent, database, *, task_issue=None):
+     if intent["decision"] == "unsupported":
+         return action_result(state, "unsupported", CAPABILITY_PROMPTS[intent["issue"]["capability"]])
+ 
+@@ -312,7 +315,10 @@
+     issues = {}
+     options = []
+ 
+-    if not pending or "task" in required:
++    if task_issue:
++        task = None
++        issues["task"] = task_issue
++    elif not pending or "task" in required:
+         if intent["task"]["op"] == "set":
+             task = intent["task"]["id"]
+         ambiguous = metric_clarification(question) if intent["task"]["op"] == "inherit" else None
+@@ -333,7 +339,13 @@
+ 
+         mention = operation["mention"]
+         if name == "month":
+-            month, error = model_month(mention, anchor)
++            dates = list(MONTH_MENTION.finditer(question))
++            if is_comparison(task) and len(dates) > 1:
++                month, error = resolve_month(question, anchor)
++            elif is_comparison(task) and len(dates) == 1 and explicit_baseline(question) == dates[0].group():
++                month, error = anchor, None
++            else:
++                month, error = model_month(mention, anchor)
+             if error:
+                 issues[name] = error
+             else:
+@@ -403,16 +415,30 @@
+     return submit_plan(state, candidate, task, database)
+ 
+ 
+-def ask_model(state, question, database, intent_model):
++def ask_model(state, question, database, intent_model, dashboard=None):
+     started = perf_counter()
+     intent = None
++    candidate_task = None
+     pending = state["pending"]
+     context = pending["context"] if pending else state["context"]
++    prior_task = pending["task"] if pending else state["task"]
++    edit = scope_only(question)
++    provenance = "model"
++    implicit_echo = False
+     unsupported = unsupported_question(question) or next(
+         (CAPABILITY_PROMPTS[name] for pattern, name in MODEL_LIMITS if pattern.search(question)), None
+     )
+     if unsupported:
+         result = action_result(state, "unsupported", unsupported)
++    elif edit and (not pending or edit[0] in pending["fields"]):
++        name, operation = edit
++        provenance = "scope_only"
++        intent = {
++            "decision": "interpret", "task": {"op": "inherit"},
++            "filters": {field: operation if field == name else {"op": "inherit"} for field in DEFAULT_CONTEXT},
++            "comparison_mention": None, "issue": None,
++        }
++        result = apply_model_intent(state, question, intent, database)
+     elif not context["sku"] and SKU_REFERENCE.search(question) and not (
+         SKU_MENTION.search(question) or PRODUCT_NAME.search(question)
+     ):
+@@ -424,11 +450,42 @@
+         result = clarify(state, context, task, fields, pending.get("sku_options", []) if pending else [])
+     else:
+         try:
+-            intent = validate_intent(intent_model(question, state), question, context)
+-            result = apply_model_intent(state, question, intent, database)
++            topic = "net_sales_change" if dashboard else None
++            evidenced_task, task_issue = task_evidence(question, topic)
++            model_state = {**state, "dashboard": {"topic": topic, "context": dashboard}}
++            raw = intent_model(question, model_state)
++            proposed = raw.get("task") if isinstance(raw, dict) else None
++            candidate_task = proposed.get("id") if isinstance(proposed, dict) else None
++            if not isinstance(candidate_task, str) or candidate_task not in TASKS:
++                candidate_task = None
++            effective_task = evidenced_task or candidate_task or prior_task
++            if evidenced_task:
++                provenance = "task_evidence"
++            intent = validate_intent(raw, question, context, effective_task=effective_task)
++            implicit_echo = raw["comparison_mention"] is not None and intent["comparison_mention"] is None
++            if intent["decision"] != "unsupported":
++                if evidenced_task and (not pending or "task" in pending["fields"]):
++                    intent = {**intent, "task": {"op": "set", "id": evidenced_task}}
++                if provenance != "model" and intent["decision"] == "clarify" and intent["issue"]["field"] == "task":
++                    intent = {**intent, "decision": "interpret", "issue": None}
++            result = apply_model_intent(state, question, intent, database, task_issue=task_issue)
+         except IntentError as error:
+             result = action_result(state, "intent_error", "暂时无法解析问句，请按原条件重试。", intent_error_code=str(error))
+-    return {**result, "intent_source": "model", "intent": intent, "intent_elapsed_ms": round((perf_counter() - started) * 1000)}
++    spec = result.get("query_spec")
++    alignment = {
++        "candidate_task": candidate_task, "task_source": provenance,
++        "task_confirmed": result["state"]["task"] if spec and result["status"] in ("answer", "no_data") else None,
++        "period_source": (
++            "explicit" if spec and spec["previous_month"] and intent and intent["comparison_mention"]
++            else "default_previous_month" if spec and spec["previous_month"]
++            else "single_month" if spec else None
++        ),
++        "implicit_period_echo": implicit_echo,
++    }
++    return {
++        **result, "intent_source": "model", "intent": intent, "alignment": alignment,
++        "intent_elapsed_ms": round((perf_counter() - started) * 1000),
++    }
+ 
+ def apply_filter(state, field, value):
+     pending = state["pending"]
+@@ -456,7 +513,8 @@
+                 raise ValueError("请输入 1 至 600 字的问数内容。")
+             question = question.strip()
+             if intent_model is not None:
+-                return ask_model(state, question, database, intent_model)
++                dashboard = normalize_context(body.get("dashboard", DEFAULT_CONTEXT))
++                return ask_model(state, question, database, intent_model, dashboard)
+             return {**ask(state, question, database), "intent_source": "rule"}
+         if action == "select_sku":
+             sku = body.get("sku")
+--- a/chatbi/model_intent.py
++++ b/chatbi/model_intent.py
+@@ -15,6 +15,7 @@
+ import duckdb
+ 
+ from .business_dictionary import COUNTRY_ALIASES, CURRENCY, DICTIONARY_VERSION, METRICS
++from .followup import explicit_baseline, is_comparison, matches_previous
+ from .intents import MONTH_MENTION
+ from .monthly import FIRST_COMPARISON, LAST_COMPARISON, month_start, shift_month
+ from .queryspec import TASKS
+@@ -43,6 +44,8 @@
+ JSON 顶层字段固定为 decision、task、filters、comparison_mention、issue。task 为 { "op":"set", "id":任务ID } 或 { "op":"inherit" }。filters 固定有 month、country、sku，每项为 { "op":"inherit" } 或 { "op":"set/clear", "mention":原文 }；set/clear 表示二选一。comparison_mention 填比较期原文或 null。
+ 正常解析 decision=interpret 且 issue=null；歧义 decision=clarify 且 issue={ "reason":原因, "field":待确认字段 }。原因和字段：ambiguous_metric/task、ambiguous_entity/country 或 sku、missing_product/sku、unclear_period/month。明确超范围 decision=unsupported 且 issue={ "reason":"unsupported_capability", "capability":请求的能力 }。能力值：refund_settlement, return_original_order, category, channel, sales_order_count, trend, country_ranking, percentage, year_over_year, other。明确给出日期即提取，由后端校验日期越界。
+ 示例，仅说明格式。问「算一下 2010 年 5 月的销售毛额」，输出 {"decision":"interpret","task":{"op":"set","id":"gross_sales"},"filters":{"month":{"op":"set","mention":"2010 年 5 月"},"country":{"op":"inherit"},"sku":{"op":"inherit"}},"comparison_mention":null,"issue":null}。
++解释看板整体下滑归 net_delta。只有明确要找哪些商品、按商品列项或排序时才用 ranking；只换国家、月份或 SKU 沿用上一任务。
++「退货冲减多了多少」隐含月环比，设 return_delta；「退货对净额的影响」用 return_impact。隐含环比即使已知上月也填 comparison_mention=null，由后端推导。只有问句明确写出的比较期才填原话。
+ 对用户实际问句生成 JSON。只输出紧凑 JSON，不回答金额，不写 SQL，不输出公式或附加字段。
+ """
+ 
+@@ -95,7 +98,7 @@
+     return None
+ 
+ 
+-def validate_intent(intent, question, context=None):
++def validate_intent(intent, question, context=None, *, effective_task=None):
+     if not exact_object(intent, ("decision", "task", "filters", "comparison_mention", "issue")):
+         raise IntentError("schema")
+     decision, task, filters = intent["decision"], intent["task"], intent["filters"]
+@@ -140,10 +143,23 @@
+             raise IntentError("ungrounded_" + name)
+         grounded_filters[name] = {**value, "mention": mention}
+     comparison = intent["comparison_mention"]
+-    if comparison is not None:
+-        comparison = period_fragment(comparison, question, anchor)
+-        if comparison is None:
+-            raise IntentError("ungrounded_period")
++    stated = explicit_baseline(question)
++    if comparison is not None and not isinstance(comparison, str):
++        raise IntentError("schema")
++    if stated and is_comparison(effective_task):
++        comparison = stated
++    elif comparison is not None:
++        grounded_comparison = period_fragment(comparison, question, anchor)
++        if grounded_comparison is None:
++            current = anchor
++            month = grounded_filters["month"]
++            if month["op"] == "set" and MONTH_MENTION.search(month["mention"]):
++                current, _ = resolve_month(month["mention"], anchor)
++            if stated or not is_comparison(effective_task) or not matches_previous(comparison, current):
++                raise IntentError("ungrounded_period")
++            comparison = None
++        else:
++            comparison = grounded_comparison
+     issue = intent["issue"]
+     if decision == "interpret":
+         valid_issue = issue is None
